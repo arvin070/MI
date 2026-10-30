@@ -68,7 +68,8 @@ jobs:
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/mi-spm" \
             -resultBundlePath "$RUNNER_TEMP/MI-Simulator.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
-            ONLY_ACTIVE_ARCH=YES \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
             build 2>&1 | tee "$RUNNER_TEMP/mi-xcodebuild.log"
 
       - name: Upload Xcode logs and simulator output
