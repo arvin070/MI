@@ -64,7 +64,6 @@ jobs:
             -scheme MI \
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
-            -arch arm64 \
             -derivedDataPath ios/build \
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/mi-spm" \
             -resultBundlePath "$RUNNER_TEMP/MI-Simulator.xcresult" \
