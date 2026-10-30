@@ -94,7 +94,7 @@ final class ReplayStore: ObservableObject {
         playing = true
         task = Task { [weak self] in
             while let self, !Task.isCancelled, self.index+1 < self.samples.count {
-                let delay = max(.01, (self.samples[self.index+1].tUs-self.samples[self.index].tUs)/1e6/self.rate)
+                let delay = max(0.01, (self.samples[self.index+1].tUs-self.samples[self.index].tUs)/1e6/self.rate)
                 try? await Task.sleep(for: .seconds(delay))
                 guard !Task.isCancelled else { return }
                 self.index += 1

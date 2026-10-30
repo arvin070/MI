@@ -25,7 +25,7 @@ final class MotionAcquisition: @unchecked Sendable {
         lock.lock(); generation += 1; let session = generation; lock.unlock()
         let interval = 1 / min(100, max(20, rate))
         motion.accelerometerUpdateInterval = interval; motion.gyroUpdateInterval = interval
-        motion.magnetometerUpdateInterval = .1; motion.deviceMotionUpdateInterval = .1
+        motion.magnetometerUpdateInterval = 0.1; motion.deviceMotionUpdateInterval = 0.1
         let current: () -> Bool = { [weak self] in
             guard let self else { return false }
             self.lock.lock(); defer { self.lock.unlock() }; return self.generation == session
@@ -52,9 +52,9 @@ final class MotionAcquisition: @unchecked Sendable {
             motion.startAccelerometerUpdates(to: queue) { [weak self] data, error in
                 if let error, current() { self?.onError?(error.localizedDescription) }
                 guard current(), let self, let a = data, let g = self.gyro,
-                      a.timestamp-self.lastEmission >= .1,
+                      a.timestamp-self.lastEmission >= 0.1,
                       g.timestamp > self.usedGyro,
-                      a.timestamp >= g.timestamp, a.timestamp-g.timestamp <= max(.025, interval*1.25) else { return }
+                      a.timestamp >= g.timestamp, a.timestamp-g.timestamp <= max(0.025, interval*1.25) else { return }
                 self.lastEmission = a.timestamp; self.usedGyro = g.timestamp
                 let raw = [a.acceleration.x, a.acceleration.y, a.acceleration.z]
                 // Core Motion's gravity-directed g reading is opposite Android's
@@ -63,11 +63,11 @@ final class MotionAcquisition: @unchecked Sendable {
                 var sample = SensorSample(timestamp: clock.utc(a.timestamp), acceleration: raw.map { -9.80665 * $0 },
                     gyroscope: [g.rotationRate.x, g.rotationRate.y, g.rotationRate.z],
                     accTimestamp: a.timestamp, gyroTimestamp: g.timestamp, rawAccelerationG: raw)
-                if let m = self.magnetic, abs(a.timestamp-m.timestamp) <= .2 {
+                if let m = self.magnetic, abs(a.timestamp-m.timestamp) <= 0.2 {
                     sample.magneticUt = [m.magneticField.x, m.magneticField.y, m.magneticField.z]
                     sample.magneticTimestamp = m.timestamp
                 }
-                if let d = self.device, abs(a.timestamp-d.timestamp) <= .2 {
+                if let d = self.device, abs(a.timestamp-d.timestamp) <= 0.2 {
                     sample.gravityG = [d.gravity.x, d.gravity.y, d.gravity.z]
                     sample.userAccelerationG = [d.userAcceleration.x, d.userAcceleration.y, d.userAcceleration.z]
                     let q = d.attitude.quaternion

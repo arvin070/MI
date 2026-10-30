@@ -36,7 +36,7 @@ struct OfflineMapView: View {
         guard live != nil, let target else { return nil }
         if !active { return live }
         guard let from else { return target }
-        let fraction = min(1, max(0, date.timeIntervalSince(received)/.2))
+        let fraction = min(1, max(0, date.timeIntervalSince(received)/0.2))
         return .init(latitude: from.latitude+(target.latitude-from.latitude)*fraction,
                      longitude: from.longitude+delta(from.longitude,target.longitude)*fraction)
     }
@@ -44,7 +44,7 @@ struct OfflineMapView: View {
         if !active { return position?.heading }
         guard let h = targetHeading else { return nil }
         guard let old = previousHeading else { return h }
-        return old+delta(old,h)*min(1,max(0,date.timeIntervalSince(received)/.2))
+        return old+delta(old,h)*min(1,max(0,date.timeIntervalSince(received)/0.2))
     }
     var body: some View {
         GeometryReader { geo in
@@ -66,7 +66,7 @@ struct OfflineMapView: View {
                     context.fill(Path(CGRect(origin: .zero,size: size)), with: .color(MITheme.background))
                     var roadPath = Path()
                     for road in roads { roadPath.move(to: project(road.a)); roadPath.addLine(to: project(road.b)) }
-                    context.stroke(roadPath, with: .color(Color(red: .17,green: .29,blue: .34)), lineWidth: 2)
+                    context.stroke(roadPath, with: .color(Color(red: 0.17,green: 0.29,blue: 0.34)), lineWidth: 2)
                     if let route {
                         var path = Path()
                         for (index, c) in route.polyline.enumerated() where c.count == 2 {
@@ -77,8 +77,8 @@ struct OfflineMapView: View {
                     }
                     if let raw = position?.coordinate {
                         let p = project(raw), r = CGFloat(min(2000, position?.uncertainty ?? 0)*scale)
-                        context.fill(Path(ellipseIn: CGRect(x:p.x-r,y:p.y-r,width:r*2,height:r*2)), with:.color(MITheme.accent.opacity(.09)))
-                        context.stroke(Path(ellipseIn:CGRect(x:p.x-5,y:p.y-5,width:10,height:10)),with:.color(.white.opacity(.7)),lineWidth:1)
+                        context.fill(Path(ellipseIn: CGRect(x:p.x-r,y:p.y-r,width:r*2,height:r*2)), with:.color(MITheme.accent.opacity(0.09)))
+                        context.stroke(Path(ellipseIn:CGRect(x:p.x-5,y:p.y-5,width:10,height:10)),with:.color(.white.opacity(0.7)),lineWidth:1)
                     }
                     if let dest = destination {
                         let p = project(dest)
