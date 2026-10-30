@@ -1,0 +1,54 @@
+# Local Python environments and secrets
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+secrets/
+
+# Local credentials and signing material
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.p8
+*.pem
+*.key
+android/debug.keystore
+
+# Research inputs and generated model artifacts (iOS required assets live in ios/inputs)
+raw/
+datasets/
+checkpoints/
+results/
+
+# Generated reports, build outputs, SDKs, caches, and staged platform resources
+android/.gradle/
+android/.gradle-user-home/
+android/.tools/
+android/staged/
+android/app/build/
+android/build/
+android/bench/build/
+android/bench/*.apk
+android/bench/*.idsig
+android/local.properties
+*.apk
+*.aab
+*.idsig
+ios/Vendor/
+ios/MI/Resources/Navigation/
+ios/build/
+build/
+DerivedData/
+
+# Xcode and local editor state
+**/xcuserdata/
+*.xcuserstate
+*.xccheckout
+.DS_Store
+.claude/

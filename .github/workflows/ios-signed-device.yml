@@ -1,0 +1,181 @@
+name: MI iOS signed development IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    name: Xcode 16.4 · signed iPhone archive
+    runs-on: macos-15
+    timeout-minutes: 120
+    environment: ios-signing
+    steps:
+      - name: Require the default branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            echo 'Signed builds may run only from the repository default branch.' >&2
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          lfs: true
+
+      - name: Select Xcode 16.4
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Set up pinned asset-staging Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.10'
+
+      - name: Install pinned host staging dependencies
+        run: |
+          python -m pip install --only-binary=:all: --requirement ios/requirements-build.txt
+
+      - name: Fetch and verify iOS CPython and NumPy payloads
+        run: python ios/scripts/prepare_runtime.py
+
+      - name: Stage offline resources and generate Xcode project
+        run: |
+          python ios/scripts/stage_assets.py
+          python ios/scripts/generate_project.py
+          python ios/scripts/verify_resources.py
+
+      - name: Install authorized signing assets
+        id: signing
+        env:
+          IOS_CERTIFICATE_P12_BASE64: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+          IOS_APPLE_TEAM_ID: ${{ secrets.IOS_APPLE_TEAM_ID }}
+          IOS_CODE_SIGN_IDENTITY: ${{ secrets.IOS_CODE_SIGN_IDENTITY }}
+        run: |
+          set -euo pipefail
+          temp_dir="$RUNNER_TEMP/mi-ios-signing"
+          keychain="$temp_dir/mi-build.keychain-db"
+          profile_uuid=""
+          setup_complete=0
+          cleanup_failed_setup() {
+            if [[ "$setup_complete" != 1 ]]; then
+              security delete-keychain "$keychain" >/dev/null 2>&1 || true
+              rm -rf "$temp_dir"
+              if [[ -n "$profile_uuid" ]]; then
+                rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
+              fi
+            fi
+          }
+          trap cleanup_failed_setup EXIT
+          for name in IOS_CERTIFICATE_P12_BASE64 IOS_CERTIFICATE_PASSWORD IOS_PROVISIONING_PROFILE_BASE64 IOS_APPLE_TEAM_ID IOS_CODE_SIGN_IDENTITY; do
+            if [[ -z "${!name}" ]]; then echo "Missing protected environment secret: $name" >&2; exit 1; fi
+          done
+          mkdir -m 700 -p "$temp_dir"
+          keychain_password="$(openssl rand -hex 32)"
+          printf '%s' "$IOS_CERTIFICATE_P12_BASE64" | base64 -D > "$temp_dir/certificate.p12"
+          printf '%s' "$IOS_PROVISIONING_PROFILE_BASE64" | base64 -D > "$temp_dir/profile.mobileprovision"
+          chmod 600 "$temp_dir/certificate.p12" "$temp_dir/profile.mobileprovision"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$temp_dir/certificate.p12" -k "$keychain" \
+            -P "$IOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple: -s \
+            -k "$keychain_password" "$keychain"
+          security list-keychains -d user -s "$keychain" "$HOME/Library/Keychains/login.keychain-db"
+          security cms -D -i "$temp_dir/profile.mobileprovision" > "$temp_dir/profile.plist"
+          profile_uuid=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$temp_dir/profile.plist")
+          profile_name=$(/usr/libexec/PlistBuddy -c 'Print Name' "$temp_dir/profile.plist")
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$temp_dir/profile.mobileprovision" \
+            "$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
+          {
+            echo "MI_IOS_KEYCHAIN=$keychain"
+            echo "MI_IOS_SIGNING_TEMP=$temp_dir"
+            echo "MI_PROFILE_UUID=$profile_uuid"
+            echo "MI_PROFILE_NAME=$profile_name"
+          } >> "$GITHUB_ENV"
+          echo "profile_uuid=$profile_uuid" >> "$GITHUB_OUTPUT"
+          echo "profile_name=$profile_name" >> "$GITHUB_OUTPUT"
+          setup_complete=1
+          trap - EXIT
+
+      - name: Resolve Swift Package Manager dependencies
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project ios/MI.xcodeproj -scheme MI \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/mi-spm" \
+            2>&1 | tee "$RUNNER_TEMP/mi-spm-resolve.log"
+
+      - name: Archive and export development IPA
+        env:
+          IOS_APPLE_TEAM_ID: ${{ secrets.IOS_APPLE_TEAM_ID }}
+          IOS_CODE_SIGN_IDENTITY: ${{ secrets.IOS_CODE_SIGN_IDENTITY }}
+          IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'com.offlinedrive.console' }}
+        run: |
+          set -euo pipefail
+          mkdir -p ios/build
+          python - <<'PY'
+          import os, plistlib
+          options = {
+              'method': 'development',
+              'signingStyle': 'manual',
+              'teamID': os.environ['IOS_APPLE_TEAM_ID'],
+              'provisioningProfiles': {
+                  os.environ['IOS_BUNDLE_ID']: os.environ['MI_PROFILE_NAME']
+              },
+          }
+          with open(os.path.join(os.environ['RUNNER_TEMP'], 'MI-ExportOptions.plist'), 'wb') as f:
+              plistlib.dump(options, f)
+          PY
+          PYTHON_BUILD_EXECUTABLE="$(command -v python)" xcodebuild \
+            -project ios/MI.xcodeproj \
+            -scheme MI \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath ios/build/MI.xcarchive \
+            -derivedDataPath ios/build \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/mi-spm" \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="$IOS_CODE_SIGN_IDENTITY" \
+            DEVELOPMENT_TEAM="$IOS_APPLE_TEAM_ID" \
+            PRODUCT_BUNDLE_IDENTIFIER="$IOS_BUNDLE_ID" \
+            PROVISIONING_PROFILE_SPECIFIER="$MI_PROFILE_NAME" \
+            archive 2>&1 | tee "$RUNNER_TEMP/mi-xcode-archive.log"
+          xcodebuild -exportArchive \
+            -archivePath ios/build/MI.xcarchive \
+            -exportPath ios/build/export \
+            -exportOptionsPlist "$RUNNER_TEMP/MI-ExportOptions.plist" \
+            2>&1 | tee "$RUNNER_TEMP/mi-xcode-export.log"
+
+      - name: Upload signed archive, IPA, and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mi-ios-signed-development-${{ github.run_number }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ios/build/MI.xcarchive
+            ios/build/export/*.ipa
+            ${{ runner.temp }}/mi-spm-resolve.log
+            ${{ runner.temp }}/mi-xcode-archive.log
+            ${{ runner.temp }}/mi-xcode-export.log
+
+      - name: Remove signing material
+        if: always()
+        run: |
+          if [[ -n "${MI_IOS_KEYCHAIN:-}" ]]; then security delete-keychain "$MI_IOS_KEYCHAIN" || true; fi
+          if [[ -n "${MI_IOS_SIGNING_TEMP:-}" ]]; then rm -rf "$MI_IOS_SIGNING_TEMP"; fi
+          if [[ -n "${MI_PROFILE_UUID:-}" ]]; then
+            rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$MI_PROFILE_UUID.mobileprovision"
+          fi

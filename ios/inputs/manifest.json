@@ -1,0 +1,8 @@
+{
+  "mapstore/regions/uk_iovnbd_corridor/graph.npz": "1f61009366d782cce96d716b9f5b79d9c265c4dc5d5207696ae442573aa8665a",
+  "mapstore/regions/uk_iovnbd_corridor/region.json": "f3138d295fbfab647dbfea2ac497102d5001536813070160a3d2f4c6b17e50d2",
+  "mapstore/regions/uk_iovnbd_corridor/roads.npz": "e24a72fe994bee8a5dbdee1495eeef32f092469a35b5bbcaad4816625621b44b",
+  "runtime/gate.json": "86fc272f069348afb2fa1e98c4ac3ada0ce87b7d500fec0f2de84524ed4d7b48",
+  "runtime/model.onnx": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81",
+  "runtime/normaliser.json": "72f845a74c7efb34eb6734b3d92f1551a3f33b1e3bb09ff1f725643fb8da1128"
+}

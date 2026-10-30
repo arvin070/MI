@@ -1,0 +1,44 @@
+# Offline map-data pipeline.
+name: iovnbd_roads
+dataset: datasets/iovnbd_v1        # used only to learn which trips matter
+raw_root: raw
+out_dir: datasets/maps
+
+# Tiling of the route corridor.  Routes are lines, so only tiles the vehicle
+# actually enters are fetched; each is grown by `margin_m` so a road running
+# alongside a tile edge is still available to a matcher.
+tiles:
+  step_deg: 0.10
+  margin_m: 400.0
+  subsample: 5                     # every 5th GNSS fix is enough to find tiles
+
+# `service` (driveways, car-park aisles) is more than half of every urban tile
+# by count and is not useful for matching a road vehicle, so it is excluded.
+road_classes:
+  - motorway
+  - trunk
+  - primary
+  - secondary
+  - tertiary
+  - unclassified
+  - residential
+  - living_street
+  - road
+  - motorway_link
+  - trunk_link
+  - primary_link
+  - secondary_link
+  - tertiary_link
+
+overpass:
+  cache_dir: datasets/maps/osm_cache
+  timeout_s: 180
+  pause_s: 2.0
+  max_retries: 4
+
+index:
+  cell_deg: 0.005                  # ~550 x 340 m at this latitude
+
+organic_maps:
+  cache_dir: datasets/maps/organic_maps
+  shortlist_filter: UK             # narrow before downloading border polygons

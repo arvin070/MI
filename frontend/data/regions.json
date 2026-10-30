@@ -1,0 +1,132 @@
+{
+  "root": "/home/aravinds/Downloads/MI/datasets/mapstore",
+  "n_regions": 1,
+  "routable": [
+    "uk_iovnbd_corridor"
+  ],
+  "total_bytes": 61502795,
+  "free_bytes": 235337777152,
+  "stale_staging": [],
+  "regions": [
+    {
+      "region_id": "uk_iovnbd_corridor",
+      "version": "2026-09-05",
+      "path": "/home/aravinds/Downloads/MI/datasets/mapstore/regions/uk_iovnbd_corridor",
+      "routable": true,
+      "extent": {
+        "lat_min": 51.8735606,
+        "lat_max": 53.8090163,
+        "lon_min": -2.3356615,
+        "lon_max": -0.5849643
+      },
+      "bytes": 61502795,
+      "stats": {
+        "segments": 1001970,
+        "ways": 154563,
+        "length_km": 23814.51171875,
+        "by_class": {
+          "residential": 519362,
+          "unclassified": 163820,
+          "tertiary": 136729,
+          "secondary": 55032,
+          "trunk": 55012,
+          "primary": 45294,
+          "motorway": 9304,
+          "trunk_link": 6376,
+          "motorway_link": 4373,
+          "living_street": 2790,
+          "primary_link": 1910,
+          "tertiary_link": 1362,
+          "secondary_link": 557,
+          "road": 49
+        },
+        "graph": {
+          "nodes": 971436,
+          "directed_edges": 1856905,
+          "isolated_nodes": 178,
+          "mean_out_degree": 1.9115052355481987,
+          "total_edge_km": 44115.04731972484
+        }
+      }
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "invalid": [],
+    "n_regions": 1
+  },
+  "unrouted_assets": [
+    {
+      "name": "India_Andaman and Nicobar Islands",
+      "bytes": 10009136,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Andhra Pradesh",
+      "bytes": 102444211,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Karnataka_North",
+      "bytes": 57969397,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Karnataka_South",
+      "bytes": 69583780,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Kerala",
+      "bytes": 151133596,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Lakshadweep",
+      "bytes": 459891,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Tamil Nadu",
+      "bytes": 129828988,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "India_Telangana",
+      "bytes": 95564170,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "UK_England_East Midlands",
+      "bytes": 150138205,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "UK_England_South East_Oxford",
+      "bytes": 142554215,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "UK_England_West Midlands",
+      "bytes": 168911513,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    },
+    {
+      "name": "UK_England_Yorkshire and the Humber",
+      "bytes": 171670450,
+      "format": "Organic Maps .mwm",
+      "routable": false
+    }
+  ]
+}

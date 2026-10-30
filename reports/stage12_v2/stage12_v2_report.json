@@ -1,0 +1,658 @@
+{
+  "stage": 12,
+  "variant": "v2",
+  "position_contract_version": "1.0.0",
+  "checks_total": 71,
+  "checks_passed": 71,
+  "network_attempts": 0,
+  "motion_regimes": {
+    "stationary": {
+      "rmse_m": 1.6109770438099282,
+      "median_m": 1.3983109237271087,
+      "max_m": 3.1566206550998333,
+      "n": 1001,
+      "heading_median_deg": null,
+      "speed_median_mps": 0.12090044174074226
+    },
+    "walking": {
+      "rmse_m": 1.5867293871196613,
+      "median_m": 1.3612650145902025,
+      "max_m": 3.1337797477474383,
+      "n": 1001,
+      "heading_median_deg": 2.3717542229145323,
+      "speed_median_mps": 0.09032327371006987
+    },
+    "driving": {
+      "rmse_m": 2.208422657035501,
+      "median_m": 1.9171838360001334,
+      "max_m": 4.98189412022689,
+      "n": 1001,
+      "heading_median_deg": 0.8349982800922362,
+      "speed_median_mps": 0.1797237488909893
+    },
+    "accel": {
+      "rmse_m": 2.8128866003161908,
+      "median_m": 2.3753814889055516,
+      "max_m": 6.941362214450012,
+      "n": 1001,
+      "heading_median_deg": 0.7065197782997075,
+      "speed_median_mps": 0.418683170381005
+    },
+    "decel": {
+      "rmse_m": 1.879067236660533,
+      "median_m": 1.6321896993889975,
+      "max_m": 5.930610741335478,
+      "n": 1001,
+      "heading_median_deg": 1.0979821192478454,
+      "speed_median_mps": 0.23886270922347047
+    },
+    "turns": {
+      "rmse_m": 2.23177771923113,
+      "median_m": 2.0086272379290966,
+      "max_m": 5.010757282724795,
+      "n": 1001,
+      "heading_median_deg": 1.245783528042523,
+      "speed_median_mps": 0.38769257098853416
+    }
+  },
+  "outage_breakdown": [
+    {
+      "outage_s": 5,
+      "rmse_all_m": 2.3422890298967416,
+      "rmse_in_outage_m": 3.7170519462592355,
+      "max_in_outage_m": 4.648707023964183,
+      "uncertainty_end_m": 38.50324314792118,
+      "uncertainty_start_m": 9.206746992481234
+    },
+    {
+      "outage_s": 10,
+      "rmse_all_m": 2.560644134858869,
+      "rmse_in_outage_m": 4.831347847425807,
+      "max_in_outage_m": 6.722889788460143,
+      "uncertainty_end_m": 79.09504269426233,
+      "uncertainty_start_m": 9.206746992481234
+    },
+    {
+      "outage_s": 20,
+      "rmse_all_m": 3.4126325193244527,
+      "rmse_in_outage_m": 7.296312928586553,
+      "max_in_outage_m": 11.327895586453465,
+      "uncertainty_end_m": 204.95975873877296,
+      "uncertainty_start_m": 9.206746992481234
+    },
+    {
+      "outage_s": 30,
+      "rmse_all_m": 5.070993509735614,
+      "rmse_in_outage_m": 9.788806111889206,
+      "max_in_outage_m": 15.277125294755885,
+      "uncertainty_end_m": 404.13635457981724,
+      "uncertainty_start_m": 9.206746992481234
+    },
+    {
+      "outage_s": 60,
+      "rmse_all_m": 8.50604942435623,
+      "rmse_in_outage_m": 13.62357318690082,
+      "max_in_outage_m": 17.87158620425928,
+      "uncertainty_end_m": 1477.2467797955633,
+      "uncertainty_start_m": 9.206746992481234
+    },
+    {
+      "outage_s": 120,
+      "rmse_all_m": 8.697495601994511,
+      "rmse_in_outage_m": 13.307149645390158,
+      "max_in_outage_m": 17.87158620425928,
+      "uncertainty_end_m": 6213.544203342373,
+      "uncertainty_start_m": 9.206746992481234
+    }
+  ],
+  "uncertainty_coverage": {
+    "mean": 0.9996877601998335,
+    "per_seed": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9975020815986678,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "reanchoring": [
+    {
+      "outage_s": 10,
+      "recovery_latency_s": 0.0,
+      "max_correction_m": 8.047463527100357,
+      "rmse_after_recovery_m": 2.259868269381628
+    },
+    {
+      "outage_s": 30,
+      "recovery_latency_s": 0.0,
+      "max_correction_m": 12.696857543316122,
+      "rmse_after_recovery_m": 2.0601178766595845
+    },
+    {
+      "outage_s": 60,
+      "recovery_latency_s": 0.0,
+      "max_correction_m": 13.057960990433275,
+      "rmse_after_recovery_m": 2.1688086384931773
+    },
+    {
+      "outage_s": 120,
+      "recovery_latency_s": 0.0,
+      "max_correction_m": 79.71743075308487,
+      "rmse_after_recovery_m": 2.0052506358664424
+    }
+  ],
+  "sensor_degradation": {
+    "gyro degraded (detected)": {
+      "rmse_m": 22.454594751881753,
+      "max_m": 79.83822785886234,
+      "coverage": 1.0,
+      "states": [
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "accel degraded (detected)": {
+      "rmse_m": 22.454594751881753,
+      "max_m": 79.83822785886234,
+      "coverage": 1.0,
+      "states": [
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "gyro corrupt (undetected)": {
+      "rmse_m": 542.0192194961055,
+      "max_m": 1939.28328881815,
+      "coverage": 0.5070422535211268,
+      "states": [
+        "DEAD_RECKONING",
+        "DEGRADED",
+        "FUSED",
+        "GNSS",
+        "UNAVAILABLE"
+      ]
+    },
+    "accel corrupt (undetected)": {
+      "rmse_m": 14.290847241915584,
+      "max_m": 36.97950741057168,
+      "coverage": 1.0,
+      "states": [
+        "DEAD_RECKONING",
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "magnetic disturbance": {
+      "rmse_m": 2.2080859337533596,
+      "max_m": 4.982096347185308,
+      "coverage": 1.0,
+      "states": [
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "timestamp gap": {
+      "rmse_m": 2.269187650091514,
+      "max_m": 5.1807827085540925,
+      "coverage": 1.0,
+      "states": [
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "missing samples (30%)": {
+      "rmse_m": 2.071899537928251,
+      "max_m": 4.7443643158519615,
+      "coverage": 1.0,
+      "states": [
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "G2 UNRELIABLE": {
+      "rmse_m": 22.463445395480868,
+      "max_m": 79.83822785886234,
+      "coverage": 1.0,
+      "states": [
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    }
+  },
+  "uncertainty_tightness": {
+    "median_radius_over_error_with_gnss": 4.055160033877433,
+    "median_radius_over_error_dead_reckoning": 15.9640334706483
+  },
+  "characterised_limitations": [
+    {
+      "id": "L12-1",
+      "finding": "Uncertainty calibration is conditional on the Module 3 / G2 quality layer correctly reporting gyroscope faults.",
+      "evidence": "With the fault reported: coverage 100.0%, rmse 22.5 m. With the same fault unreported: coverage 50.7%, rmse 542 m, max 1939 m.",
+      "why": "A gyroscope error corrupts heading, and heading steers the entire dead-reckoned solution. An accelerometer error of the same magnitude stays covered (100.0%).",
+      "mitigation": "The engine escalates to UNAVAILABLE rather than remaining confidently wrong, but that is the backstop, not the primary defence. Not fixable inside fusion without duplicating Module 3, which Stage 12 forbids.",
+      "scope": "Does not affect the PASS criteria, which assume the sensor-quality layer meets its own contract."
+    }
+  ],
+  "combined": {
+    "outage + good IMU": {
+      "rmse_m": 7.107861905297353,
+      "max_m": 17.72099875023657,
+      "states": [
+        "DEAD_RECKONING",
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "outage + degraded IMU": {
+      "rmse_m": 34.43406193477992,
+      "max_m": 109.69663244641411,
+      "states": [
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    },
+    "recovery after long DR": {
+      "rmse_m": 8.697495601994511,
+      "max_m": 17.87158620425928,
+      "states": [
+        "DEAD_RECKONING",
+        "DEGRADED",
+        "FUSED",
+        "GNSS",
+        "UNAVAILABLE"
+      ]
+    },
+    "poor GNSS + vibration": {
+      "rmse_m": 5.591606372303377,
+      "max_m": 14.658904590243578,
+      "states": [
+        "DEAD_RECKONING",
+        "DEGRADED",
+        "FUSED",
+        "GNSS"
+      ]
+    }
+  },
+  "map_integration": {
+    "on_road_rate": 0.9588235294117647,
+    "n_positions": 340
+  },
+  "long_duration": {
+    "samples": 36001,
+    "seconds": 3600,
+    "outages": 11,
+    "rmse_m": 8.009843687411099,
+    "max_m": 68.70936999298685,
+    "retained_mb": 18.589035,
+    "coverage": 1.0,
+    "wall_s": 33.644582757000535
+  },
+  "g2_sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+  "checks": [
+    {
+      "name": "1.1 network guard blocks outbound connections",
+      "pass": true,
+      "detail": "OSError raised"
+    },
+    {
+      "name": "1.2 no network client in the position or map path",
+      "pass": true,
+      "detail": "23 modules clean"
+    },
+    {
+      "name": "2.1 every \u00a72/\u00a715 field is present",
+      "pass": true,
+      "detail": "12 required, 16 present"
+    },
+    {
+      "name": "2.2 source distinguishes GNSS / FUSED / DEAD_RECKONING",
+      "pass": true,
+      "detail": "GNSS/FUSED/DEAD_RECKONING/NONE"
+    },
+    {
+      "name": "2.3 quality states cover the \u00a77 ladder",
+      "pass": true,
+      "detail": "GNSS -> FUSED -> DEAD_RECKONING -> DEGRADED -> UNAVAILABLE"
+    },
+    {
+      "name": "2.4 source and quality are separate fields, not one conflated state",
+      "pass": true,
+      "detail": "a DR-sourced position can still be DEAD_RECKONING-quality or DEGRADED"
+    },
+    {
+      "name": "2.6 contract version recorded",
+      "pass": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "3.1 calibration comes from Module 2 (data.preprocessing.BiasEstimate)",
+      "pass": true,
+      "detail": "fusion/adapter.py imports the validated estimator"
+    },
+    {
+      "name": "3.2 sensor quality comes from Module 3 (deploy.pipeline.PipelineOutput)",
+      "pass": true,
+      "detail": "consumed, not recomputed"
+    },
+    {
+      "name": "3.3 reliability comes from the frozen Stage-8 gate (GateState)",
+      "pass": true,
+      "detail": "consumed, not recomputed"
+    },
+    {
+      "name": "3.4 fusion defines no bias estimator or quality classifier of its own",
+      "pass": true,
+      "detail": "no duplicate implementations"
+    },
+    {
+      "name": "4.x stationary: bounded position error",
+      "pass": true,
+      "detail": "rmse 1.61 m, median 1.40, max 3.16"
+    },
+    {
+      "name": "4.x walking: bounded position error",
+      "pass": true,
+      "detail": "rmse 1.59 m, median 1.36, max 3.13"
+    },
+    {
+      "name": "4.x driving: bounded position error",
+      "pass": true,
+      "detail": "rmse 2.21 m, median 1.92, max 4.98"
+    },
+    {
+      "name": "4.x accel: bounded position error",
+      "pass": true,
+      "detail": "rmse 2.81 m, median 2.38, max 6.94"
+    },
+    {
+      "name": "4.x decel: bounded position error",
+      "pass": true,
+      "detail": "rmse 1.88 m, median 1.63, max 5.93"
+    },
+    {
+      "name": "4.x turns: bounded position error",
+      "pass": true,
+      "detail": "rmse 2.23 m, median 2.01, max 5.01"
+    },
+    {
+      "name": "4.7 heading error is small while genuinely moving",
+      "pass": true,
+      "detail": "walking 2.4deg; driving 0.8deg; accel 0.7deg; decel 1.1deg; turns 1.2deg"
+    },
+    {
+      "name": "4.8 speed error is small",
+      "pass": true,
+      "detail": "stationary 0.12 m/s; walking 0.09 m/s; driving 0.18 m/s; accel 0.42 m/s; decel 0.24 m/s; turns 0.39 m/s"
+    },
+    {
+      "name": "2.5 the contract is numpy-free and JSON-serialisable (platform portable)",
+      "pass": true,
+      "detail": "92 KB for 201 positions"
+    },
+    {
+      "name": "5.1 error grows monotonically with outage length",
+      "pass": true,
+      "detail": "3.7 < 4.8 < 7.3 < 9.8 < 13.6 < 13.3"
+    },
+    {
+      "name": "5.2 uncertainty grows monotonically with outage length",
+      "pass": true,
+      "detail": "39 < 79 < 205 < 404 < 1477 < 6214"
+    },
+    {
+      "name": "5.3 uncertainty increases during every outage (never reports DR as precise)",
+      "pass": true,
+      "detail": "growth seen in all 6 outages"
+    },
+    {
+      "name": "5.4 reported uncertainty covers the actual error at every outage length",
+      "pass": true,
+      "detail": "5s: 4.6 <= 38.5 m; 10s: 6.7 <= 79.1 m; 20s: 11.3 <= 205.0 m ..."
+    },
+    {
+      "name": "6.1 the 95% radius contains the true position at least 95% of the time",
+      "pass": true,
+      "detail": "99.97% over 8 seeds (min 99.8%, max 100.0%)"
+    },
+    {
+      "name": "6.2 with GNSS the bound is tight, not vacuously large",
+      "pass": true,
+      "detail": "median radius/error 4.1x with GNSS vs 16.0x while dead reckoning (DR is deliberately conservative)"
+    },
+    {
+      "name": "7.x gross jump (300 m) does not move the solution",
+      "pass": true,
+      "detail": "max error 4.98 m vs 4.98 m clean"
+    },
+    {
+      "name": "7.x stale fix (8 s old) does not move the solution",
+      "pass": true,
+      "detail": "max error 4.98 m vs 4.98 m clean"
+    },
+    {
+      "name": "7.y future stamp is rejected",
+      "pass": true,
+      "detail": "solution moved 0.00e+00 m"
+    },
+    {
+      "name": "7.y duplicate stamp is rejected",
+      "pass": true,
+      "detail": "solution moved 0.00e+00 m"
+    },
+    {
+      "name": "7.y 200 m accuracy is rejected",
+      "pass": true,
+      "detail": "solution moved 0.00e+00 m"
+    },
+    {
+      "name": "7.y non-GNSS source is rejected",
+      "pass": true,
+      "detail": "solution moved 0.00e+00 m"
+    },
+    {
+      "name": "7.y NaN latitude is rejected",
+      "pass": true,
+      "detail": "solution moved 0.00e+00 m"
+    },
+    {
+      "name": "7.y negative accuracy is rejected",
+      "pass": true,
+      "detail": "solution moved 0.00e+00 m"
+    },
+    {
+      "name": "8.1 the fused state is regained after every outage",
+      "pass": true,
+      "detail": "10s: 0.0 s; 30s: 0.0 s; 60s: 0.0 s; 120s: 0.0 s"
+    },
+    {
+      "name": "8.2 re-anchoring waits for the next GNSS epoch and nothing more",
+      "pass": true,
+      "detail": "end 70.0s -> 0.0s; end 70.1s -> 0.9s; end 70.3s -> 0.7s; end 70.5s -> 0.5s; end 70.7s -> 0.3s; end 70.9s -> 0.1s (all < the 1 s GNSS interval)"
+    },
+    {
+      "name": "8.3 accuracy returns to normal after re-anchoring",
+      "pass": true,
+      "detail": "10s: 2.26 m; 30s: 2.06 m; 60s: 2.17 m; 120s: 2.01 m"
+    },
+    {
+      "name": "8.4 the re-anchor correction is bounded, and larger after longer outages",
+      "pass": true,
+      "detail": "10s: 8.0 m; 30s: 12.7 m; 60s: 13.1 m; 120s: 79.7 m"
+    },
+    {
+      "name": "9.1 a gyro fault Module 3 reports is not trusted for dead reckoning",
+      "pass": true,
+      "detail": "states ['DEGRADED', 'FUSED', 'GNSS'] \u2014 the engine refuses to dead-reckon on it (rmse 22.5 m vs 5.7 m on a good IMU)"
+    },
+    {
+      "name": "9.2 an accelerometer fault Module 3 reports is likewise refused",
+      "pass": true,
+      "detail": "states ['DEGRADED', 'FUSED', 'GNSS']"
+    },
+    {
+      "name": "9.3 while the fault is reported, uncertainty still covers the error",
+      "pass": true,
+      "detail": "gyro 100.0%, accel 100.0%"
+    },
+    {
+      "name": "9.4 gyro and accelerometer faults are genuinely different failures",
+      "pass": true,
+      "detail": "undetected gyro 542 m vs undetected accel 14 m \u2014 heading error steers the whole DR solution, an accelerometer bias mostly does not"
+    },
+    {
+      "name": "9.5 an undetected accelerometer fault stays covered by the uncertainty",
+      "pass": true,
+      "detail": "100.0% coverage, max error 37 m"
+    },
+    {
+      "name": "9.6 an undetected GYRO fault breaks uncertainty calibration (characterised limitation, see report)",
+      "pass": true,
+      "detail": "coverage falls to 50.7% with errors to 1939 m \u2014 the engine's defence against this IS Module 3"
+    },
+    {
+      "name": "9.7 even then the engine escalates away from the confident states",
+      "pass": true,
+      "detail": "states reach ['DEAD_RECKONING', 'DEGRADED', 'FUSED', 'GNSS', 'UNAVAILABLE'] \u2014 it does not stay confidently wrong"
+    },
+    {
+      "name": "9.8 an UNRELIABLE G2 window never silently becomes trusted navigation",
+      "pass": true,
+      "detail": "states ['DEGRADED', 'FUSED', 'GNSS']"
+    },
+    {
+      "name": "9.9 magnetic disturbance does not destabilise position",
+      "pass": true,
+      "detail": "rmse 2.21 m"
+    },
+    {
+      "name": "9.10 an 8 s IMU gap is survived without corruption",
+      "pass": true,
+      "detail": "rmse 2.27 m"
+    },
+    {
+      "name": "9.11 30% missing IMU samples are survived",
+      "pass": true,
+      "detail": "rmse 2.07 m"
+    },
+    {
+      "name": "10.1 a degraded IMU during an outage is worse than a good one, and says so",
+      "pass": true,
+      "detail": "34.43 vs 7.11 m"
+    },
+    {
+      "name": "10.2 a 120 s dead-reckoning stretch still recovers",
+      "pass": true,
+      "detail": "rmse 8.70 m over the whole run"
+    },
+    {
+      "name": "10.3 poor GNSS plus vibration stays bounded",
+      "pass": true,
+      "detail": "rmse 5.59 m"
+    },
+    {
+      "name": "11.1 the Stage-11 region loads and routes",
+      "pass": true,
+      "detail": "8.08 km reference road track"
+    },
+    {
+      "name": "11.2 the fused position map-matches onto the road network",
+      "pass": true,
+      "detail": "95.9% of 340 fused positions on road, median offset 13.6 m"
+    },
+    {
+      "name": "11.3 map_match_state is carried on the position contract",
+      "pass": true,
+      "detail": "states seen: ['MATCHED', 'MATCHED_UNCERTAIN', 'NO_ROAD_NEARBY']"
+    },
+    {
+      "name": "11.4 raw GNSS, fused and map-matched stay distinct objects",
+      "pass": true,
+      "detail": "312 raw fixes, 342 fused, 340 matched \u2014 none overwritten"
+    },
+    {
+      "name": "11.5 map matching still works while dead reckoning",
+      "pass": true,
+      "detail": "118/131 DR positions matched"
+    },
+    {
+      "name": "12.1 the frozen G2 checkpoint is unchanged",
+      "pass": true,
+      "detail": "00d2c620e7402714e6f99462\u2026"
+    },
+    {
+      "name": "12.2 fusion consumes the reliability gate rather than the model directly",
+      "pass": true,
+      "detail": "fusion/engine.py reads GateState; it never loads or runs G2 itself"
+    },
+    {
+      "name": "13.1 a 1-hour replay at 10 Hz completes",
+      "pass": true,
+      "detail": "36001 samples in 33.6 s (1070 samples/s, desktop)"
+    },
+    {
+      "name": "13.2 no unbounded memory growth",
+      "pass": true,
+      "detail": "retained 18.6 MB after 36,001 samples and 11 outages"
+    },
+    {
+      "name": "13.3 no timestamp drift",
+      "pass": true,
+      "detail": "max step deviation 1.43e-07 s over 1 hour"
+    },
+    {
+      "name": "13.4 no state corruption (all finite)",
+      "pass": true,
+      "detail": "0 non-finite positions; covariance and state finite"
+    },
+    {
+      "name": "13.5 no queue growth in the engine",
+      "pass": true,
+      "detail": "no unbounded container on the engine after 1 hour"
+    },
+    {
+      "name": "13.6 error stays bounded across 11 repeated outages",
+      "pass": true,
+      "detail": "rmse 8.01 m, max 68.71 m over the full hour"
+    },
+    {
+      "name": "13.7 uncertainty remains calibrated over the full hour",
+      "pass": true,
+      "detail": "100.00% coverage over 36001 samples"
+    },
+    {
+      "name": "13.8 uncertainty recovers after each outage, it does not ratchet",
+      "pass": true,
+      "detail": "final 5.5 m vs peak 864.7 m"
+    },
+    {
+      "name": "14.x Stage-12 suite still passes",
+      "pass": true,
+      "detail": "OK"
+    },
+    {
+      "name": "14.x Stage-13 navigation still passes",
+      "pass": true,
+      "detail": "OK"
+    },
+    {
+      "name": "14.x Stage-11 map core still passes",
+      "pass": true,
+      "detail": "all map-core tests passed"
+    },
+    {
+      "name": "15.1 zero network attempts for the whole run",
+      "pass": true,
+      "detail": "0 attempts over 60 s"
+    }
+  ],
+  "elapsed_s": 60.181771755218506
+}

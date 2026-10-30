@@ -1,0 +1,38 @@
+# Dataset construction settings (PHASE 2).
+name: iovnbd_v1
+root: raw
+out_dir: datasets/iovnbd_v1
+
+sync:
+  nominal_dt: 0.1
+  gap_factor: 1.5
+  min_segment_s: 30.0
+  max_lag_s: 30.0
+  lag_min_segment_s: 120.0
+  yaw_good: 0.60
+  yaw_marginal: 0.35
+  speed_good: 0.30
+  speed_marginal: 0.15
+
+# segment grades admitted into the dataset; "rejected" spans are decoupled from
+# the vehicle and would teach the network labels its sensors cannot support
+accept_grades: [good, marginal, stationary]
+
+align:
+  dt: 0.1
+  grav_tau_s: 20.0
+  cov_tau_s: 60.0
+  warmup_s: 60.0
+  axis_alpha: 0.05
+  drift_lag_s: 30.0
+  drift_tol_deg: 15.0
+
+labels:
+  dt: 0.1
+  stationary_v: 0.5
+  accel_thresh: 1.0
+  brake_thresh: -1.0
+  turn_thresh_dps: 10.0
+  rough_pct: 90.0
+  pothole_mad: 6.0
+  move_score_thresh: 0.45

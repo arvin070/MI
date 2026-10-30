@@ -1,0 +1,560 @@
+{
+  "MODEL_NAME": "G2_OFFLINE_V1",
+  "MODEL_STATUS": "FROZEN",
+  "MODEL_VERSION": "1.0.0",
+  "frozen_utc": "2026-10-06T10:06:14.701868+00:00",
+  "identity": {
+    "name": "G2_OFFLINE_V1",
+    "version": "1.0.0",
+    "status": "FROZEN",
+    "checkpoint_sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+    "reported_in_every_prediction": "AIReading.model_version"
+  },
+  "architecture": {
+    "arch": "cnn_gru",
+    "conv_width": 48,
+    "conv_depth": 2,
+    "kernel": 5,
+    "gru_hidden": 64,
+    "gru_layers": 1,
+    "dropout": 0.1,
+    "heads": {
+      "speed": true,
+      "uncertainty": true
+    },
+    "causal": "left-padded convolutions, unidirectional GRU, read-out at the final timestep only",
+    "parameters": 72418,
+    "onnx_bytes": 325227
+  },
+  "windowing": {
+    "length": 30,
+    "stride": 8,
+    "eval_stride": 8,
+    "dt_s": 0.1,
+    "span_s": 3.0,
+    "layout": "right-aligned, causal; read-out at the final timestep"
+  },
+  "dataset": {
+    "path": "datasets/iovnbd_v1",
+    "protocol": "primary",
+    "split_seed": 1234,
+    "meta_sha256": "a9e6b88304059bdebef15a95db06a2e9a3ee94a7d41595b2fb669ab2052d3030",
+    "n_windows": {
+      "train": 79843,
+      "val": 13003,
+      "test": 10250
+    }
+  },
+  "feature_schema": {
+    "order": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "acc_mag",
+      "gyr_mag",
+      "acc_vib",
+      "gyr_vib",
+      "acc_mag_slow",
+      "gyr_mag_slow",
+      "acc_jerk",
+      "vib_rate",
+      "dt_norm"
+    ],
+    "sha256": "7e56a092e06719d237a6121b2cabe5fbe2d9f21ffc6190289bc1ff724fae2c81"
+  },
+  "component_versions": {
+    "reliability": "2.0.0",
+    "gate": "1.0.0",
+    "stream": "1.0.0",
+    "e2e": "1.0.0"
+  },
+  "lineage": {
+    "sensor_pipeline": {
+      "files": [
+        "data/io_vnbd_loader.py",
+        "deploy/pipeline.py"
+      ],
+      "sha256": "1e73ba610f13f89c45771ce22d4c05b703dbb9a4023dc5cef418b6ee0e4ccd93"
+    },
+    "calibration": {
+      "files": [
+        "data/preprocessing.py",
+        "fusion/adapter.py"
+      ],
+      "sha256": "81f6b87544a1d5e46ea8de51de05083fb85401ea652f1b755ce41ea648a25472"
+    },
+    "quality_engine": {
+      "files": [
+        "data/labels.py"
+      ],
+      "sha256": "77066279e2a7b776351056c5b84d8e0ba827ed3b0061f662f776c97e90580a39"
+    },
+    "preprocessing": {
+      "files": [
+        "deploy/preprocess.py"
+      ],
+      "sha256": "fd2ca327266e5cf4fe118e52447b19a4dfad5579572c19f20f5b11d2cb946629"
+    },
+    "uncertainty": {
+      "files": [
+        "models/heads.py"
+      ],
+      "sha256": "1e36600bba5914a7eb984a7bb7bb821a28d6f0837abece7a4644d68d585c4afe"
+    },
+    "reliability": {
+      "files": [
+        "deploy/gate.py",
+        "deploy/reliability.py"
+      ],
+      "sha256": "a42d598f7b81f8beae0f7db39dc458cdd8f28ea86b4394373e91e13ecb959f9f"
+    },
+    "end_to_end": {
+      "files": [
+        "deploy/e2e.py"
+      ],
+      "sha256": "307183206a76f8efb428ed6fb0ed93713bf3b1c2fbba41a49f9db3bbd3b531ce"
+    },
+    "g2_checkpoint": {
+      "files": [
+        "checkpoints/.../best.pt"
+      ],
+      "sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5"
+    },
+    "feature_schema": {
+      "files": [
+        "derived"
+      ],
+      "sha256": "7e56a092e06719d237a6121b2cabe5fbe2d9f21ffc6190289bc1ff724fae2c81"
+    },
+    "window_configuration": {
+      "files": [
+        "derived"
+      ],
+      "sha256": "51f4eed5b0c47b5170482e13c63034d8d585af40b356fd413e2757200e03b12f"
+    },
+    "reliability_configuration": {
+      "files": [
+        "results/stage8_reliability_v1_20261006T094945Z/reliability_config.json"
+      ],
+      "sha256": "4ada170849331885146ded6795b4e9ef44be669dfacd5c936229d83c5d8b7a56"
+    },
+    "runtime_export": {
+      "files": [
+        "results/stage4_g2_offline_v1_20261005T181748Z/G2_OFFLINE_V1_fp32.onnx"
+      ],
+      "sha256": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81"
+    },
+    "end_to_end_configuration": {
+      "files": [
+        "results/stage9_e2e_v1_20261006T100043Z/e2e_manifest.json"
+      ],
+      "sha256": "38eaa7fdd2656d3bf1bbec67680a0a5e6da29b6f43a6962e1483e2f1b4eba93f"
+    }
+  },
+  "performance": {
+    "n": 71750,
+    "rmse": 5.068868637084961,
+    "mae": 3.688175916671753,
+    "rmse_ci95": [
+      5.036918905738734,
+      5.100618377296085
+    ],
+    "p95_abs_err": 10.87486457824707,
+    "substantial_rate": 0.2806411149825784,
+    "ece": 0.024890518980377786,
+    "z2": 1.0525226593017578,
+    "mean_sigma": 4.601897239685059,
+    "nll": 2.862574577331543,
+    "rho": 0.4496536998741742,
+    "state_distribution_pct": {
+      "RELIABLE": 12.560278745644599,
+      "DEGRADED": 23.425783972125437,
+      "UNRELIABLE": 64.01393728222996,
+      "INVALID": 0.0
+    },
+    "coverage_reliable_pct": 12.560278745644599,
+    "coverage_usable_pct": 35.98606271777003,
+    "rejection_pct": 64.01393728222996,
+    "retained_rmse": 1.541363000869751,
+    "retained_mae": 1.0684796571731567,
+    "retained_p95": 3.2587358951568604,
+    "false_acceptance_rate": 0.012538837106080782,
+    "false_rejection_rate": 0.6077073807968648,
+    "detection_rate": 0.8948152562574494
+  },
+  "condition_metrics": {
+    "clean": {
+      "n": 10250,
+      "rmse": 3.640167236328125,
+      "mae": 2.3498034477233887,
+      "rmse_ci95": [
+        3.5508638378648305,
+        3.7273315659761432
+      ],
+      "p95_abs_err": 7.929284572601318,
+      "substantial_rate": 0.1324878048780488,
+      "ece": 0.06993068035943519,
+      "z2": 0.8884984850883484,
+      "mean_sigma": 3.2407188415527344,
+      "nll": 2.272740602493286,
+      "rho": 0.4931087404989752,
+      "delta_pct_vs_clean": 0.0
+    },
+    "noise_high": {
+      "n": 10250,
+      "rmse": 6.748302459716797,
+      "mae": 5.405429840087891,
+      "rmse_ci95": [
+        6.668911778383436,
+        6.826770360029989
+      ],
+      "p95_abs_err": 12.4404878616333,
+      "substantial_rate": 0.4730731707317073,
+      "ece": 0.08302439024390242,
+      "z2": 1.5559300184249878,
+      "mean_sigma": 5.384162902832031,
+      "nll": 3.325227975845337,
+      "rho": 0.3630586786042405,
+      "delta_pct_vs_clean": 85.38440740771792
+    },
+    "gyro_only_high": {
+      "n": 10250,
+      "rmse": 3.878709077835083,
+      "mae": 2.7599172592163086,
+      "rmse_ci95": [
+        3.7960479212269522,
+        3.959644956952533
+      ],
+      "p95_abs_err": 8.026004791259766,
+      "substantial_rate": 0.16,
+      "ece": 0.04305519897304238,
+      "z2": 0.8524459004402161,
+      "mean_sigma": 3.8161258697509766,
+      "nll": 2.5789313316345215,
+      "rho": 0.392060043991029,
+      "delta_pct_vs_clean": 6.5530462206889615
+    },
+    "vibration_mild": {
+      "n": 10250,
+      "rmse": 4.557713985443115,
+      "mae": 3.4008285999298096,
+      "rmse_ci95": [
+        4.477728513746928,
+        4.636320127531227
+      ],
+      "p95_abs_err": 9.396281242370605,
+      "substantial_rate": 0.24136585365853658,
+      "ece": 0.03451604621309373,
+      "z2": 1.0666489601135254,
+      "mean_sigma": 4.51674222946167,
+      "nll": 2.8993148803710938,
+      "rho": 0.2863947878907717,
+      "delta_pct_vs_clean": 25.206170198941994
+    },
+    "vibration_rough": {
+      "n": 10250,
+      "rmse": 4.8023223876953125,
+      "mae": 3.4238955974578857,
+      "rmse_ci95": [
+        4.713376857623156,
+        4.889650485413742
+      ],
+      "p95_abs_err": 10.446481704711914,
+      "substantial_rate": 0.2515121951219512,
+      "ece": 0.07847496790757384,
+      "z2": 0.8865272402763367,
+      "mean_sigma": 4.800966262817383,
+      "nll": 2.8734490871429443,
+      "rho": 0.4099665653330681,
+      "delta_pct_vs_clean": 31.925872519512748
+    },
+    "vibration_mild+noise_high": {
+      "n": 10250,
+      "rmse": 6.275306224822998,
+      "mae": 5.059002876281738,
+      "rmse_ci95": [
+        6.199399352973358,
+        6.350306237713591
+      ],
+      "p95_abs_err": 11.738171577453613,
+      "substantial_rate": 0.45707317073170733,
+      "ece": 0.0497920410783055,
+      "z2": 1.252606749534607,
+      "mean_sigma": 5.63054895401001,
+      "nll": 3.219456195831299,
+      "rho": 0.3638937988369113,
+      "delta_pct_vs_clean": 72.39060233817624
+    },
+    "vibration_rough+noise_low": {
+      "n": 10250,
+      "rmse": 4.775425910949707,
+      "mae": 3.418353319168091,
+      "rmse_ci95": [
+        4.687605589631068,
+        4.861659846745153
+      ],
+      "p95_abs_err": 10.226347923278809,
+      "substantial_rate": 0.24897560975609756,
+      "ece": 0.07877792041078308,
+      "z2": 0.8650013208389282,
+      "mean_sigma": 4.824014186859131,
+      "nll": 2.8689022064208984,
+      "rho": 0.41736555248969154,
+      "delta_pct_vs_clean": 31.1869922703532
+    }
+  },
+  "limitations": [
+    {
+      "id": "L1",
+      "stage": 5,
+      "severity": "high",
+      "finding": "Stationary vehicles under strong sensor noise",
+      "evidence": "RMSE 0.651 -> 10.544 (+1520%) in the stationary band under noise_high",
+      "detected_by_uncertainty": false,
+      "handling": "the gate rejects most such windows, but 44% of surviving false-safe cases are stationary; low speed must never be treated as low risk"
+    },
+    {
+      "id": "L2",
+      "stage": 5,
+      "severity": "medium",
+      "finding": "Speeds above 25 m/s are weak regardless of corruption",
+      "evidence": "RMSE 11.360 clean, 11.212 under noise_high (-1.3%)",
+      "detected_by_uncertainty": true,
+      "handling": "a baseline capability limit, not a robustness failure; 3.2% of windows"
+    },
+    {
+      "id": "L3",
+      "stage": 5,
+      "severity": "high",
+      "finding": "Overconfidence under strong broadband noise",
+      "evidence": "E[z^2] 1.734 at noise_high: sigma understates error by ~32%",
+      "detected_by_uncertainty": false,
+      "handling": "the gate's sigma bands are set from validation p95, not from a Gaussian assumption, so the miscalibration is absorbed"
+    },
+    {
+      "id": "L4",
+      "stage": 7,
+      "severity": "high",
+      "finding": "Module 3 quality channels invert under strong noise",
+      "evidence": "all five usable channels show higher error in their best-quality quartile; every channel is negatively correlated with speed, so high reported quality means a stationary vehicle",
+      "detected_by_uncertainty": null,
+      "handling": "excluded from the gate decision by measurement; carried in the contract as evidence only"
+    },
+    {
+      "id": "L5",
+      "stage": 7,
+      "severity": "high",
+      "finding": "False-safe predictions survive gating",
+      "evidence": "264 of 29,683 accepted test windows (0.89%) exceed 5 m/s error, worst 10.59 m/s",
+      "detected_by_uncertainty": false,
+      "handling": "consumers of a RELIABLE label must tolerate ~1% substantial error"
+    },
+    {
+      "id": "L6",
+      "stage": 8,
+      "severity": "medium",
+      "finding": "High false-rejection rate",
+      "evidence": "65.3% of rejected test predictions would have been acceptable",
+      "detected_by_uncertainty": null,
+      "handling": "the price of a 25x reduction in substantial-error rate; DEGRADED remains consumable so usable coverage is 34.4%"
+    },
+    {
+      "id": "L7",
+      "stage": 6,
+      "severity": "low",
+      "finding": "Hardware energy was not measurable",
+      "evidence": "RAPL root-only, battery gauge cannot resolve the load (+0.00 W +/- 0.01 over 4 paired blocks)",
+      "detected_by_uncertainty": null,
+      "handling": "CPU time reported instead; no battery figure is claimed"
+    },
+    {
+      "id": "L8",
+      "stage": 6,
+      "severity": "medium",
+      "finding": "On-device timing measured only on an x86_64 emulator",
+      "evidence": "warm median 0.1501 ms on sdk_gphone64_x86_64",
+      "detected_by_uncertainty": null,
+      "handling": "proves the graph runs under Android ONNX Runtime and is bit-stable; ARM handset latency remains unmeasured"
+    },
+    {
+      "id": "L9",
+      "stage": 9,
+      "severity": "low",
+      "finding": "Calibration changes the model input",
+      "evidence": "Module 2 shifts normalised gyroscope channels by 3.01e-04",
+      "detected_by_uncertainty": null,
+      "handling": "expected and correct; equivalence is verified with matched calibration on both sides"
+    }
+  ],
+  "change_control": {
+    "rule": "G2_OFFLINE_V1 is immutable. Any change to training data, weights, architecture, features, preprocessing, normalisation, uncertainty or a reliability threshold produces a new version.",
+    "next_version": "G2_OFFLINE_V2",
+    "requires": "the full Stage 4-10 validation sequence"
+  },
+  "reproducibility": {
+    "identical": true,
+    "digest": "b5c7c6eeae2944a3237b262b48475aaa7e04b6c8440577686e066befc86421af",
+    "runs": [
+      {
+        "PYTHONHASHSEED": "0",
+        "digest": "b5c7c6eeae2944a3237b262b48475aaa7e04b6c8440577686e066befc86421af"
+      },
+      {
+        "PYTHONHASHSEED": "12345",
+        "digest": "b5c7c6eeae2944a3237b262b48475aaa7e04b6c8440577686e066befc86421af"
+      }
+    ],
+    "source_revision": {
+      "vcs": "none",
+      "preprocessing_sha256": "fd2ca327266e5cf4fe118e52447b19a4dfad5579572c19f20f5b11d2cb946629"
+    },
+    "environment": {
+      "python": "3.14.7",
+      "torch": "2.14.0+cpu",
+      "onnxruntime": "1.29.0",
+      "numpy": "2.5.2",
+      "platform": "Linux-7.2.7-arch1-1-x86_64-with-glibc2.44"
+    },
+    "seeds": {
+      "split_seed": 1234,
+      "training_seed": 1234
+    },
+    "dataset_sha256": "a9e6b88304059bdebef15a95db06a2e9a3ee94a7d41595b2fb669ab2052d3030",
+    "commands": {
+      "final_evaluation": ".venv/bin/python -m scripts.stage10_freeze_v1",
+      "golden_regression": ".venv/bin/python -m scripts.test_g2_offline_v1",
+      "reliability": ".venv/bin/python -m scripts.test_reliability_v1",
+      "end_to_end": ".venv/bin/python -m scripts.test_e2e_v1",
+      "conformance": ".venv/bin/python -m scripts.run_conformance"
+    }
+  },
+  "files": {
+    "configuration/e2e_manifest.json": {
+      "sha256": "38eaa7fdd2656d3bf1bbec67680a0a5e6da29b6f43a6962e1483e2f1b4eba93f",
+      "bytes": 1672
+    },
+    "configuration/frozen_manifest.json": {
+      "sha256": "14be53ae6647d083cb5b53c09257e3b304f3fb26f478c1ffa4e4f8d3bc5d2063",
+      "bytes": 8989
+    },
+    "documentation/RELEASE_REPORT.md": {
+      "sha256": "c36c75708ec1b90a809238925019762b62fcc94b65141b8c334aa31e71617402",
+      "bytes": 7764
+    },
+    "evaluation/e2e.py": {
+      "sha256": "307183206a76f8efb428ed6fb0ed93713bf3b1c2fbba41a49f9db3bbd3b531ce",
+      "bytes": 7176
+    },
+    "features/pipeline.py": {
+      "sha256": "1b0d7c8b3465e243445c0a662deb27ae41eb6212a2736b667122b93418d4b01c",
+      "bytes": 14383
+    },
+    "golden_vectors/acc_only_high.npz": {
+      "sha256": "73b68bb6c60bfe3825875bccab2c21d8a1e4426dbfbafd5cc044a9ca624693c2",
+      "bytes": 106051
+    },
+    "golden_vectors/clean.npz": {
+      "sha256": "d34c64cba251855471323fde95ab9dcd83dcd3c0097a6e85a59a0bfd950164c7",
+      "bytes": 105673
+    },
+    "golden_vectors/gyro_only_high.npz": {
+      "sha256": "36dc7a30c6b63dd7574239d79d4a1eaa75e89118036ccb6ca28bc996ee072330",
+      "bytes": 105978
+    },
+    "golden_vectors/noise_high.npz": {
+      "sha256": "1b46f0c4f43e4b680356533aea5bdad994621dbea699ea19c2f46dcc29916479",
+      "bytes": 106364
+    },
+    "golden_vectors/noise_low.npz": {
+      "sha256": "02111b0cd326541bd26f808b8410e9057f4569a70a3691964650c22ff4716afa",
+      "bytes": 106492
+    },
+    "golden_vectors/noise_mid.npz": {
+      "sha256": "41146408c7465a092d1ff0fa5569124726cab574019d225d18e66b9016fab099",
+      "bytes": 106373
+    },
+    "golden_vectors/vibration_mild+noise_high.npz": {
+      "sha256": "c35a8e36e5f067fab289b97a22ff5e00b8779a9e0fd1ab96df15b8e41c3b7ae9",
+      "bytes": 106402
+    },
+    "golden_vectors/vibration_mild.npz": {
+      "sha256": "33096a8dde3a05e53e26291c95ab3b743f09ad2c9cf82cf592f2407e952dd569",
+      "bytes": 106056
+    },
+    "golden_vectors/vibration_rough+noise_low.npz": {
+      "sha256": "619b5baf5694d54e1a947364e6d11559c97f986853161cf003ed0fbd3242d57e",
+      "bytes": 106901
+    },
+    "golden_vectors/vibration_rough.npz": {
+      "sha256": "fe177f9fd24ba3629651099c9f156a3dc4b5ee135b82a0b4a9516050595d7891",
+      "bytes": 106319
+    },
+    "golden_vectors/vibration_severe.npz": {
+      "sha256": "8fad06a1a783ec5ecf98483192c735bd6c33236e7d74bdd7d87456c9c5e1bc2a",
+      "bytes": 106553
+    },
+    "manifest/MODEL_IDENTITY": {
+      "sha256": "76b42932833cb458a470a4b6a08508c6a8da0668f1d4e576aedbdc67323a2d7e",
+      "bytes": 148
+    },
+    "model/G2_OFFLINE_V1_fp32.onnx": {
+      "sha256": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81",
+      "bytes": 325227
+    },
+    "model/best.pt": {
+      "sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+      "bytes": 300969
+    },
+    "model/model_config.json": {
+      "sha256": "512725597492b94ec51619969bc544a5ea6c3807a2fe2396e1f04e9d3fbd31a7",
+      "bytes": 2694
+    },
+    "preprocessing/normaliser.json": {
+      "sha256": "72f845a74c7efb34eb6734b3d92f1551a3f33b1e3bb09ff1f725643fb8da1128",
+      "bytes": 1011
+    },
+    "preprocessing/preprocess.py": {
+      "sha256": "fd2ca327266e5cf4fe118e52447b19a4dfad5579572c19f20f5b11d2cb946629",
+      "bytes": 8702
+    },
+    "reliability/gate.py": {
+      "sha256": "379afcf1520da0942f27841bb00802e9b65ed70ccc1ead59a8ededf982ffe80c",
+      "bytes": 7439
+    },
+    "reliability/reliability.py": {
+      "sha256": "29bb7e6e7f56e8fc6bbf5b005f5f95fb3f0aa36b589082c533511a4b7de87d55",
+      "bytes": 11910
+    },
+    "reliability/reliability_config.json": {
+      "sha256": "4ada170849331885146ded6795b4e9ef44be669dfacd5c936229d83c5d8b7a56",
+      "bytes": 600
+    },
+    "tests/run_conformance.py": {
+      "sha256": "ac577afffa430dec4a91a9740f89b0343d827346a800153a032abae1edc73954",
+      "bytes": 5352
+    },
+    "tests/test_deployment_equivalence.py": {
+      "sha256": "a6458abe3030aa35505f3356163955204ad089b02c82230033bc6be82f58a8dd",
+      "bytes": 7256
+    },
+    "tests/test_e2e_v1.py": {
+      "sha256": "c1056902718ef655b63584da04455976a3d435e1ea5e59680f5fecee474b3f5c",
+      "bytes": 12950
+    },
+    "tests/test_g2_offline_v1.py": {
+      "sha256": "6622d198c41d5b538eda40b7c851b5a7e88b1176c2708407b23c01e782aa7ee6",
+      "bytes": 7811
+    },
+    "tests/test_reliability_v1.py": {
+      "sha256": "63e2eaf6488dd1dc3eae368fbaaccf10bb639d48729010f10718b133c0820000",
+      "bytes": 11414
+    },
+    "uncertainty/heads.py": {
+      "sha256": "1e36600bba5914a7eb984a7bb7bb821a28d6f0837abece7a4644d68d585c4afe",
+      "bytes": 9901
+    }
+  }
+}

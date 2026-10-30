@@ -1,0 +1,32 @@
+# XcodeGen spec. On a Mac:  brew install xcodegen && xcodegen generate && open OfflineDrive.xcodeproj
+# Hand-written .pbxproj files rot; this is the part worth checking in.
+name: OfflineDrive
+options:
+  bundleIdPrefix: com.offlinedrive
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+
+targets:
+  OfflineDrive:
+    type: application
+    platform: iOS
+    sources:
+      - path: OfflineDrive
+        excludes: ["Info.plist"]
+      # The console is copied in by build.sh as a folder reference, so the
+      # directory structure survives into the bundle and the scheme handler
+      # can resolve web/<path> exactly as the page requests it.
+      - path: OfflineDrive/web
+        type: folder
+    info:
+      path: OfflineDrive/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.offlinedrive.console
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone
+        ENABLE_USER_SCRIPT_SANDBOXING: YES

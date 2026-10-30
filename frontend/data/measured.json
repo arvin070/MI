@@ -1,0 +1,31 @@
+{
+  "frozen_test": {
+    "n": 225500,
+    "ungated_rmse": 4.827093958028481,
+    "retained_rmse": 1.4288415576020455,
+    "coverage_reliable_pct": 13.726385809312639,
+    "false_acceptance_rate": 0.010112105450198689,
+    "state_distribution": {
+      "RELIABLE": 13.726385809312639,
+      "DEGRADED": 20.040354767184034,
+      "UNRELIABLE": 66.23325942350333,
+      "INVALID": 0.0
+    },
+    "source": "Stage 10 frozen-test evaluation"
+  },
+  "recorded_drive": {
+    "gate_states": {
+      "INVALID": 29,
+      "RELIABLE": 1250,
+      "DEGRADED": 8372,
+      "UNRELIABLE": 15349
+    },
+    "gate_reliable_fraction": 0.05,
+    "dead_reckoning_horizon_s": 0.2,
+    "longest_dr_capable_window_s": 42.5,
+    "bytes_per_sample": 5376.18962962963,
+    "latency_p50_ms": 0.368514,
+    "latency_p99_ms": 5.694550619999999,
+    "source": "Stage 15 end-to-end replay, trip Vta1a"
+  }
+}

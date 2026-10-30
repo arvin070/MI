@@ -1,0 +1,64 @@
+# Proposed model (PHASE 10): shared causal CNN-GRU encoder, all heads,
+# uncertainty, alignment features and augmentation-driven reliability targets.
+tag: multitask
+dataset: datasets/iovnbd_v1
+protocol: primary
+seed: 1234
+torch_threads: 12
+context: 120
+
+channels: [imu6, derived, timing]
+
+window:
+  length: 30
+  stride: 5
+  eval_stride: 5
+
+arch: cnn_gru
+model:
+  conv_width: 48
+  conv_depth: 2
+  kernel: 5
+  gru_hidden: 64
+  gru_layers: 1
+  dropout: 0.1
+
+heads:
+  speed: true
+  uncertainty: true
+  attitude: true
+  motion: true
+  reliability: true
+  bias: false
+  n_motion: 8
+
+loss:
+  lambda_speed: 1.0
+  lambda_att: 0.2
+  lambda_motion: 0.3
+  lambda_rel: 0.3
+  uncertainty: true
+  nll_beta: 0.5
+  nll_warmup_steps: 800
+  speed_scale: 10.0
+
+augment:
+  enabled: true
+  p_clean: 0.5
+  p_rotate: 0.35
+  p_noise: 0.35
+  p_dropout: 0.15
+  p_spike: 0.10
+  p_move: 0.12
+  p_device: 0.25
+
+train:
+  epochs: 30
+  batch_size: 256
+  lr: 3.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  patience: 8
+  num_workers: 6
+  device: cpu
+  seed: 1234

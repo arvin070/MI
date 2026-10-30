@@ -1,0 +1,5 @@
+{
+  "generated_utc": "2026-10-04T14:23:02.350336+00:00",
+  "source": "scripts/export_frontend_fixtures.py",
+  "note": "Every value is read from the backend or its artifacts. Nothing here is placeholder data."
+}

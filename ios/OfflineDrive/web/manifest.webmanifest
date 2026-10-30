@@ -1,0 +1,18 @@
+{
+  "name": "Offline Drive",
+  "short_name": "Offline Drive",
+  "description": "Operator console for the G2_OFFLINE_V1 dead-reckoning stack. Works with the radio off.",
+  "id": "/offline-drive",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1014",
+  "theme_color": "#0A1014",
+  "categories": ["navigation", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

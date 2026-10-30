@@ -1,0 +1,52 @@
+# Standalone single-task speed baseline (PHASE 3-4).  Architecture is swapped with
+#   --set arch=cnn|gru|mlp|tcn|transformer|cnn_gru
+#
+# NOTE: `scripts/run_experiments.py` does NOT use this file.  Every row of every
+# comparison table derives from `configs/multitask.yaml` with a small override
+# list, so that two rows differ by exactly the factor under test and nothing
+# else -- including the augmentation policy, which is on everywhere.  This file
+# exists for running one baseline on its own, and deliberately has augmentation
+# off so it also serves as the clean-data reference point.
+tag: baseline
+dataset: datasets/iovnbd_v1
+protocol: primary
+seed: 1234
+torch_threads: 12
+context: 120
+
+channels: [imu6, derived, timing]
+
+window:
+  length: 30        # 3.0 s at 10 Hz
+  stride: 5         # training windows; adjacent windows overlap 29/30 anyway
+  eval_stride: 5
+
+arch: cnn
+model: {}
+
+heads:
+  speed: true
+  uncertainty: false
+  attitude: false
+  motion: false
+  reliability: false
+  bias: false
+
+loss:
+  lambda_speed: 1.0
+  uncertainty: false
+  speed_scale: 10.0
+
+augment:
+  enabled: false
+
+train:
+  epochs: 25
+  batch_size: 256
+  lr: 3.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  patience: 6
+  num_workers: 6
+  device: cpu
+  seed: 1234

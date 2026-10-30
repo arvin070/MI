@@ -1,0 +1,188 @@
+{
+  "suite_version": 1,
+  "created_utc": "2026-10-05T14:21:07.362449+00:00",
+  "model_sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+  "onnx_sha256": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81",
+  "gate_config": {
+    "version": "1.0.0",
+    "sigma_reliable": 2.3436458411336947,
+    "sigma_degraded": 4.121109179689103,
+    "anomaly_reliable": 4.969562530517578,
+    "anomaly_degraded": 99.0,
+    "gyro_anomaly_reliable": 2.518838405609131,
+    "gyro_anomaly_degraded": 99.0,
+    "clip_sigmas": 20.0,
+    "saturated_frac_invalid": 0.25,
+    "speed_min": 0.0,
+    "speed_max": 90.0,
+    "sigma_max_valid": 50.0,
+    "window": 30,
+    "derived_on": "validation split, primary protocol",
+    "targets": {
+      "substantial": 5.0,
+      "reliable_p95": 5.0
+    }
+  },
+  "spec": {
+    "feature_order": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "acc_mag",
+      "gyr_mag",
+      "acc_vib",
+      "gyr_vib",
+      "acc_mag_slow",
+      "gyr_mag_slow",
+      "acc_jerk",
+      "vib_rate",
+      "dt_norm"
+    ],
+    "n_channels": 15,
+    "window": 30,
+    "dt_s": 0.1,
+    "window_span_s": 3.0,
+    "vib_tau_s": 1.0,
+    "slow_tau_s": 5.0,
+    "jerk_lag_s": 0.5,
+    "jerk_lag_samples": 5,
+    "clip_sigmas": 20.0,
+    "ewm_semantics": "pandas.Series.ewm(span, adjust=False); the running variance is renormalised every step. A naive EW standard deviation does not match.",
+    "alpha_vib": 0.1,
+    "alpha_slow": 0.02,
+    "normaliser": {
+      "center": [
+        0.016300000250339508,
+        -0.025800000876188278,
+        9.848299980163574,
+        0.00023640482686460018,
+        -0.0014552901266142726,
+        0.0004875338636338711,
+        9.986169815063477,
+        0.14858046174049377,
+        0.6413993239402771,
+        0.09619419276714325,
+        10.044252395629883,
+        0.19777646660804749,
+        -0.0024376441724598408,
+        -0.018364401534199715,
+        1.0
+      ],
+      "scale": [
+        1.2022979259490967,
+        1.0862860679626465,
+        0.5260931253433228,
+        0.06465793401002884,
+        0.11853604763746262,
+        0.070531465113163,
+        0.580700159072876,
+        0.16954763233661652,
+        0.40536803007125854,
+        0.0879557877779007,
+        0.23508036136627197,
+        0.14186537265777588,
+        1.542851209640503,
+        0.0942128375172615,
+        0.15226319432258606
+      ],
+      "transform": "clip((x - center) / scale, -clip, +clip)"
+    },
+    "stream_limits": {
+      "stream_version": "1.0.0",
+      "dt": 0.1,
+      "dt_min": 0.05,
+      "dt_max": 0.3,
+      "dt_reset_s": 2.0,
+      "dup_eps": 1e-06,
+      "acc_abs_max": 160.0,
+      "gyr_abs_max": 35.0,
+      "window": 30
+    },
+    "model": {
+      "id": "G2_OFFLINE_V1",
+      "input": "float32 (1, 15, 30) channel-first",
+      "outputs": [
+        "speed_mps",
+        "speed_sigma"
+      ],
+      "read_out": "final timestep only; no future sample may be used"
+    },
+    "tolerances": {
+      "feature_row_max_abs": 1e-05,
+      "normalised_window_max_abs": 1e-05,
+      "speed_mps_max_abs": 0.001,
+      "sigma_max_abs": 0.001,
+      "gate_state": "exact string match",
+      "rationale": "Inherited from the Stage-4 deployment-equivalence budget, which the streaming Python path meets at 3.83e-06 against the research path."
+    }
+  },
+  "vectors": [
+    {
+      "name": "clean",
+      "file": "vectors/clean.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "3f4842e598b84f493d6fbafa77e98f51a0f3ee3b0c0b0f5ef3e63659c849e647",
+      "bytes": 187008
+    },
+    {
+      "name": "noise_low",
+      "file": "vectors/noise_low.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "dcc82f35e64f6e06b9c88c6f90a76309a0da490826e012f74aa7026f34e5d56e",
+      "bytes": 187117
+    },
+    {
+      "name": "noise_mid",
+      "file": "vectors/noise_mid.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "f4f39fe871cc30ef57ad8e479948ca60db01f818ea194b85feaa44a15245ed4e",
+      "bytes": 187250
+    },
+    {
+      "name": "noise_high",
+      "file": "vectors/noise_high.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "fbe37659f23a058e786127c77ab04d7f3447e114422fd2ecbccbaccce4f10b06",
+      "bytes": 188436
+    },
+    {
+      "name": "vibration_mild",
+      "file": "vectors/vibration_mild.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "f480f8cbe3b99e0fba80ea4833708ad85c802fb0c9906f504238cee92a3737c4",
+      "bytes": 187641
+    },
+    {
+      "name": "vibration_rough",
+      "file": "vectors/vibration_rough.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "4b1839653681b697f45dc6300c506c43822113307e84a782f92a93891eaa8815",
+      "bytes": 187942
+    },
+    {
+      "name": "gyro_only_high",
+      "file": "vectors/gyro_only_high.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "017447fbfdbc67cf84e430d17156d9f20d28d4d843035fdd68a43fcbb63d5e83",
+      "bytes": 187102
+    },
+    {
+      "name": "vibration_mild+noise_high",
+      "file": "vectors/vibration_mild_plus_noise_high.json",
+      "samples": 400,
+      "predictions": 371,
+      "sha256": "9b0e17313a900e219fd87a177631792c698767a8b1ff93493389824f936b9c13",
+      "bytes": 188377
+    }
+  ]
+}

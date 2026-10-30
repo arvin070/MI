@@ -1,0 +1,10 @@
+# Resolved Android CPython 3.11 wheels for arm64-v8a and x86_64.
+numpy==1.26.2
+pandas==2.1.3
+chaquopy-openblas==0.2.20
+chaquopy-libcxx==180000
+chaquopy-libgfortran==4.9
+python-dateutil==3.0.0
+pytz==2026.6
+tzdata==2026.6
+six==1.17.0

@@ -1,0 +1,591 @@
+{
+  "stage": 11,
+  "variant": "v2",
+  "contracts_version": "1.0.0",
+  "region": {
+    "metadata": {
+      "region_id": "uk_iovnbd_corridor",
+      "version": {
+        "version": "2026-09-05",
+        "format": "OMR",
+        "format_version": 1,
+        "content_hash": "da4f1748714ff0cb7a7254d25d2a9d041f7845bbd96d99043bc42ef03b32d400"
+      },
+      "coverage": {
+        "lat_min": 51.8735606,
+        "lat_max": 53.8090163,
+        "lon_min": -2.3356615,
+        "lon_max": -0.5849643,
+        "crs": "EPSG:4326"
+      },
+      "source": "openstreetmap",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "created_utc": "2026-09-23T10:24:04.935165+00:00",
+      "routable": true,
+      "size_bytes": 61502795,
+      "stats": {
+        "segments": 1001970,
+        "ways": 154563,
+        "length_km": 23814.51171875,
+        "by_class": {
+          "residential": 519362,
+          "unclassified": 163820,
+          "tertiary": 136729,
+          "secondary": 55032,
+          "trunk": 55012,
+          "primary": 45294,
+          "motorway": 9304,
+          "trunk_link": 6376,
+          "motorway_link": 4373,
+          "living_street": 2790,
+          "primary_link": 1910,
+          "tertiary_link": 1362,
+          "secondary_link": 557,
+          "road": 49
+        },
+        "graph": {
+          "nodes": 971436,
+          "directed_edges": 1856905,
+          "isolated_nodes": 178,
+          "mean_out_degree": 1.9115052355481987,
+          "total_edge_km": 44115.04731972484
+        }
+      },
+      "notes": [
+        "OpenStreetMap extract covering the IO-VNBD route corridor; a corridor, not contiguous national coverage, so routes between distant points may be genuinely unreachable through this region."
+      ]
+    },
+    "status": "AVAILABLE",
+    "status_detail": "",
+    "is_usable": true
+  },
+  "checks_total": 89,
+  "checks_passed": 89,
+  "network_attempts": 0,
+  "map_statuses": [
+    "AVAILABLE",
+    "DOWNLOADING",
+    "VALIDATING",
+    "CORRUPTED",
+    "INCOMPLETE",
+    "UNAVAILABLE"
+  ],
+  "match_states": [
+    "MATCHED",
+    "MATCHED_UNCERTAIN",
+    "NO_ROAD_NEARBY",
+    "POSITION_INVALID",
+    "OUTSIDE_COVERAGE",
+    "NO_MAP"
+  ],
+  "matching": {
+    "on_road_rate": 1.0,
+    "median_lateral_error_m": 4.802791097818504,
+    "p95_lateral_error_m": 11.875807335031608,
+    "samples": 350,
+    "graph_vs_geometry_sweep": [
+      {
+        "noise_m": 8.0,
+        "switches_graph": 77,
+        "switches_geometry": 77,
+        "p95_graph_m": 12.36699811064767,
+        "p95_geometry_m": 12.379779306379097
+      },
+      {
+        "noise_m": 20.0,
+        "switches_graph": 118,
+        "switches_geometry": 125,
+        "p95_graph_m": 31.839531506260396,
+        "p95_geometry_m": 29.634182893457712
+      },
+      {
+        "noise_m": 35.0,
+        "switches_graph": 137,
+        "switches_geometry": 152,
+        "p95_graph_m": 50.70842826396218,
+        "p95_geometry_m": 49.54039190470661
+      },
+      {
+        "noise_m": 50.0,
+        "switches_graph": 151,
+        "switches_geometry": 167,
+        "p95_graph_m": 54.56580234303253,
+        "p95_geometry_m": 52.67358139424553
+      },
+      {
+        "noise_m": 80.0,
+        "switches_graph": 161,
+        "switches_geometry": 176,
+        "p95_graph_m": 54.5690230464852,
+        "p95_geometry_m": 52.71775172233535
+      }
+    ]
+  },
+  "route": {
+    "route_id": "2c6035866b8afddf0826fdbded6bcc5a",
+    "distance_m": 10945.712097525597,
+    "duration_s": 654.7273528470456,
+    "segments": 349,
+    "maneuvers": 51,
+    "map_version": {
+      "version": "2026-09-05",
+      "format": "OMR",
+      "format_version": 1,
+      "content_hash": "da4f1748714ff0cb7a7254d25d2a9d041f7845bbd96d99043bc42ef03b32d400"
+    }
+  },
+  "performance_desktop_reference": {
+    "region_load_s": 0.7227680809992307,
+    "match_ms_per_fix": 0.11834644666426661,
+    "route_ms_median": 6.642164000368211
+  },
+  "checks": [
+    {
+      "name": "1.1 network guard blocks outbound connections",
+      "pass": true,
+      "detail": "connect/create_connection/connect_ex raise OSError"
+    },
+    {
+      "name": "1.2 no core map module imports a network client",
+      "pass": true,
+      "detail": "15 modules clean"
+    },
+    {
+      "name": "2.1 manifest reads",
+      "pass": true,
+      "detail": "uk_iovnbd_corridor"
+    },
+    {
+      "name": "2.2 coordinate reference frame is recorded",
+      "pass": true,
+      "detail": "crs=EPSG:4326"
+    },
+    {
+      "name": "2.3 manifest field 'region_id'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'version'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'format'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'format_version'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'extent'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'source'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'license'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'attribution'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'created_utc'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'routable'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.3 manifest field 'files'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2.4 payloads are hashed in the manifest",
+      "pass": true,
+      "detail": "2 payloads"
+    },
+    {
+      "name": "2.5 attribution is present (licence obligation)",
+      "pass": true,
+      "detail": "\u00a9 OpenStreetMap contributors"
+    },
+    {
+      "name": "2.6 content hash is stable across reads",
+      "pass": true,
+      "detail": "da4f1748714ff0cb"
+    },
+    {
+      "name": "2.7 deep integrity validation passes",
+      "pass": true,
+      "detail": "2 payloads re-hashed"
+    },
+    {
+      "name": "2.8 contracts version recorded",
+      "pass": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "2.9 coverage is a bounded extent in a stated frame",
+      "pass": true,
+      "detail": "3.39 deg^2 in EPSG:4326"
+    },
+    {
+      "name": "3.1 absent region -> UNAVAILABLE",
+      "pass": true,
+      "detail": "UNAVAILABLE"
+    },
+    {
+      "name": "3.2 installed, verified region -> AVAILABLE",
+      "pass": true,
+      "detail": "AVAILABLE"
+    },
+    {
+      "name": "3.3 in-flight import -> DOWNLOADING",
+      "pass": true,
+      "detail": "a .part file is present: an import is unfinished"
+    },
+    {
+      "name": "3.4 missing promised payload -> INCOMPLETE",
+      "pass": true,
+      "detail": "removed roads.npz: missing payload roads.npz"
+    },
+    {
+      "name": "3.5 one flipped bit -> CORRUPTED",
+      "pass": true,
+      "detail": "roads.npz: roads.npz: sha256 cf846e3a233d\u2026 != manifest e24a72fe994b\u2026"
+    },
+    {
+      "name": "3.6 no manifest -> INCOMPLETE",
+      "pass": true,
+      "detail": "no region.json"
+    },
+    {
+      "name": "3.7 unparseable manifest -> CORRUPTED",
+      "pass": true,
+      "detail": "/tmp/stage11v2_sf46x9fp/badmanifest/region.json is not valid"
+    },
+    {
+      "name": "3.8 only AVAILABLE is usable",
+      "pass": true,
+      "detail": "DOWNLOADING/VALIDATING/CORRUPTED/INCOMPLETE/UNAVAILABLE all refused"
+    },
+    {
+      "name": "3.9 a corrupted region is never presented as loadable",
+      "pass": true,
+      "detail": "CORRUPTED"
+    },
+    {
+      "name": "3.10 install into store succeeds",
+      "pass": true,
+      "detail": "v2026-09-05 at uk_iovnbd_corridor"
+    },
+    {
+      "name": "3.11 store lists the installed region",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3.12 deletion frees the storage",
+      "pass": true,
+      "detail": "61.5 MB -> 0.000 MB"
+    },
+    {
+      "name": "3.13 deleted region reverts to UNAVAILABLE",
+      "pass": true,
+      "detail": "UNAVAILABLE"
+    },
+    {
+      "name": "3.14 identical copies report the same version",
+      "pass": true,
+      "detail": "2026-09-05 / da4f1748714f"
+    },
+    {
+      "name": "3.15 a corrupted copy is distinguishable from the sound one",
+      "pass": true,
+      "detail": "CORRUPTED"
+    },
+    {
+      "name": "4.1 LocationFix carries the required fields",
+      "pass": true,
+      "detail": "8 required, 9 present"
+    },
+    {
+      "name": "4.2 fix sources are enumerated",
+      "pass": true,
+      "detail": "gnss/network/dead_reckoning/fused/manual/unknown"
+    },
+    {
+      "name": "4.3 engine starts with no fix (never a fabricated one)",
+      "pass": true,
+      "detail": "quality=unavailable"
+    },
+    {
+      "name": "4.4 good fixes produce a usable state",
+      "pass": true,
+      "detail": "quality=good"
+    },
+    {
+      "name": "4.5 a 400 m fix is graded DEGRADED, never presented as good",
+      "pass": true,
+      "detail": "accepted=True, quality=degraded (a coarse fix is kept but labelled)"
+    },
+    {
+      "name": "4.6 an un-refreshed fix goes STALE rather than being presented as current",
+      "pass": true,
+      "detail": "quality=stale"
+    },
+    {
+      "name": "4.7 a NaN fix is rejected",
+      "pass": true,
+      "detail": "latitude is not finite"
+    },
+    {
+      "name": "4.8 an implausible jump is rejected (no teleporting)",
+      "pass": true,
+      "detail": "implied speed 640031 m/s exceeds 90 m/s"
+    },
+    {
+      "name": "4.9 the engine accounts for what it rejected",
+      "pass": true,
+      "detail": "accepted=6, rejected=2, has_fix=True, has_measured_fix=True"
+    },
+    {
+      "name": "5.1 a reference trajectory is available",
+      "pass": true,
+      "detail": "10.95 km, 51 maneuvers"
+    },
+    {
+      "name": "5.2 a point on a road matches",
+      "pass": true,
+      "detail": "MATCHED, d=0.00 m"
+    },
+    {
+      "name": "5.3 match reports road identity and geometry",
+      "pass": true,
+      "detail": "way 124184114, class trunk, bearing 117deg"
+    },
+    {
+      "name": "5.4 match carries a confidence",
+      "pass": true,
+      "detail": "1.000"
+    },
+    {
+      "name": "5.5 an 8 m-noise trajectory stays matched",
+      "pass": true,
+      "detail": "100.0% of 350 samples on road"
+    },
+    {
+      "name": "5.6 matched lateral error is sub-road-width",
+      "pass": true,
+      "detail": "median 4.80 m, p95 11.88 m"
+    },
+    {
+      "name": "5.7 the matcher used the road graph, not a nearest-point guess",
+      "pass": true,
+      "detail": "used_graph=True"
+    },
+    {
+      "name": "5.7b at low noise the graph changes nothing (geometry already resolves it)",
+      "pass": true,
+      "detail": "77 vs 77 way switches at 8 m"
+    },
+    {
+      "name": "5.7c as input degrades the graph suppresses way-hopping, at every level",
+      "pass": true,
+      "detail": "20 m: 118 vs 125; 35 m: 137 vs 152; 50 m: 151 vs 167; 80 m: 161 vs 176"
+    },
+    {
+      "name": "5.7d the trade is a slightly larger lateral offset, and it is bounded",
+      "pass": true,
+      "detail": "max p95 penalty 2.21 m"
+    },
+    {
+      "name": "5.8 matching holds through turns and intersections",
+      "pass": true,
+      "detail": "51/51 maneuver points matched"
+    },
+    {
+      "name": "5.9 a 45 m-noise track is not presented with full confidence",
+      "pass": true,
+      "detail": "275/350 uncertain, unmatched or low-confidence; p95 offset 51.9 m"
+    },
+    {
+      "name": "5.10 degraded input degrades the reported offset, visibly",
+      "pass": true,
+      "detail": "p95 11.88 m -> 51.93 m"
+    },
+    {
+      "name": "5.11 an 18 m lateral offset lowers confidence rather than asserting a road",
+      "pass": true,
+      "detail": "35/70 flagged"
+    },
+    {
+      "name": "5.12 a valid fix outside the region never snaps to a road",
+      "pass": true,
+      "detail": "(10N,10E) -> NO_ROAD_NEARBY: no road within 60 m"
+    },
+    {
+      "name": "5.12b a null-island (0,0) fix is rejected as invalid, not matched",
+      "pass": true,
+      "detail": "invalid fix"
+    },
+    {
+      "name": "5.13 a NaN fix is rejected, not matched",
+      "pass": true,
+      "detail": "POSITION_INVALID: invalid fix"
+    },
+    {
+      "name": "5.14 an empty input yields an empty result, not a crash",
+      "pass": true,
+      "detail": "0 matched"
+    },
+    {
+      "name": "5.15 matching never reports a state outside the enum",
+      "pass": true,
+      "detail": "1 distinct states over 350 samples"
+    },
+    {
+      "name": "5.16 no network touched during matching",
+      "pass": true,
+      "detail": "0 attempts"
+    },
+    {
+      "name": "6.1 route carries an identity",
+      "pass": true,
+      "detail": "2c6035866b8afddf0826fdbded6bcc5a"
+    },
+    {
+      "name": "6.2 route records the map version it was computed on",
+      "pass": true,
+      "detail": "2026-09-05 / da4f1748714f"
+    },
+    {
+      "name": "6.3 route has origin, destination, segments, geometry",
+      "pass": true,
+      "detail": "349 segments, 350 points"
+    },
+    {
+      "name": "6.4 route has distance and an estimated duration",
+      "pass": true,
+      "detail": "10.95 km in 10.9 min"
+    },
+    {
+      "name": "6.5 route has maneuvers",
+      "pass": true,
+      "detail": "51"
+    },
+    {
+      "name": "6.6 ETA basis is stated as offline (no traffic)",
+      "pass": true,
+      "detail": "mapped speed limits only; no traffic data offline"
+    },
+    {
+      "name": "6.7 segment distances sum to the route distance",
+      "pass": true,
+      "detail": "10945.7 vs 10945.7 m"
+    },
+    {
+      "name": "6.8 implied mean speed is physically plausible",
+      "pass": true,
+      "detail": "60.2 km/h"
+    },
+    {
+      "name": "6.9 the same request on the same map reproduces the route",
+      "pass": true,
+      "detail": "2c6035866b8afddf0826fdbded6bcc5a"
+    },
+    {
+      "name": "6.10 a short same-corridor route resolves",
+      "pass": true,
+      "detail": "897 m, 30 segments"
+    },
+    {
+      "name": "6.11 origin == destination yields a zero-length route, not a crash",
+      "pass": true,
+      "detail": "0.0 m"
+    },
+    {
+      "name": "6.12 a disconnected pair raises RouteNotFound",
+      "pass": true,
+      "detail": "no connected directed road path within search limits"
+    },
+    {
+      "name": "6.13 a destination outside coverage is refused",
+      "pass": true,
+      "detail": "RouteNotFound"
+    },
+    {
+      "name": "6.14 no network touched during routing",
+      "pass": true,
+      "detail": "0 attempts"
+    },
+    {
+      "name": "7.1 a reloaded region produces the identical route",
+      "pass": true,
+      "detail": "10945.7 m"
+    },
+    {
+      "name": "7.2 region is usable with no prior session state",
+      "pass": true,
+      "detail": "cold load -> AVAILABLE"
+    },
+    {
+      "name": "8.1 region load completes",
+      "pass": true,
+      "detail": "0.72 s (desktop)"
+    },
+    {
+      "name": "8.2 match latency is well inside a 10 Hz budget",
+      "pass": true,
+      "detail": "0.118 ms/fix (desktop reference)"
+    },
+    {
+      "name": "8.3 routing latency is recorded",
+      "pass": true,
+      "detail": "median 7 ms for 10.9 km (desktop)"
+    },
+    {
+      "name": "8.4 phone figures are NOT claimed from desktop timings",
+      "pass": true,
+      "detail": "all \u00a78 numbers are labelled desktop reference"
+    },
+    {
+      "name": "9.1 existing test_map_core.py still passes",
+      "pass": true,
+      "detail": "all map-core tests passed"
+    },
+    {
+      "name": "9.2 Stage-13 navigation suite still passes (contracts are additive)",
+      "pass": true,
+      "detail": "OK"
+    },
+    {
+      "name": "10.1 zero network attempts for the whole run",
+      "pass": true,
+      "detail": "0 attempts over 24 s"
+    },
+    {
+      "name": "10.2 no online fallback path exists in the core",
+      "pass": true,
+      "detail": "no network client importable from maps/ or navigation/"
+    }
+  ],
+  "elapsed_s": 24.067477226257324
+}

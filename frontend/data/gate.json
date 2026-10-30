@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "sigma_reliable": 2.3436458411336947,
+  "sigma_degraded": 4.121109179689103,
+  "anomaly_reliable": 4.969562530517578,
+  "anomaly_degraded": 99.0,
+  "gyro_anomaly_reliable": 2.518838405609131,
+  "gyro_anomaly_degraded": 99.0,
+  "clip_sigmas": 20.0,
+  "saturated_frac_invalid": 0.25,
+  "speed_min": 0.0,
+  "speed_max": 90.0,
+  "sigma_max_valid": 50.0,
+  "window": 30,
+  "derived_on": "validation split, primary protocol",
+  "targets": {
+    "substantial": 5.0,
+    "reliable_p95": 5.0
+  }
+}

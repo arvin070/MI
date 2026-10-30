@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A1014">
+<title>Offline Drive — G2_OFFLINE_V1 console</title>
+
+<!-- Installable to the iPhone Home Screen. iOS ignores the manifest for the
+     Home Screen icon and the status bar, so these three tags are not duplicates
+     of the manifest -- they are the only thing Safari reads. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Offline Drive">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="phone">
+
+  <header class="top">
+    <div class="r1" id="statusChips"></div>
+    <div class="r2">
+      <h1 id="screenTitle">Live drive</h1>
+      <span class="ver" id="modelVer">G2_OFFLINE_V1</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ LIVE DRIVE ============ -->
+    <section class="screen on" id="s-drive">
+      <div class="card" id="manCard">
+        <div class="bd">
+          <div class="man">
+            <div class="ic" id="manIcon"></div>
+            <div class="tx">
+              <div class="d" id="manDist">—</div>
+              <div class="rd" id="manRoad">No destination set</div>
+            </div>
+            <span class="chip null" id="navChip">IDLE</span>
+          </div>
+          <div class="prog"><i id="manProg" style="width:0%"></i></div>
+          <div class="grid c3" style="margin-top:12px">
+            <div><div class="lab">Remaining</div><b id="navRem">—</b></div>
+            <div><div class="lab">ETA</div><b id="navEta">—</b></div>
+            <div><div class="lab">Travelled</div><b id="navTrav">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapwrap">
+        <canvas class="map" id="mapLive"></canvas>
+        <div class="mapover" id="mapChips"></div>
+        <div class="maplegend">
+          <span class="chip null" id="mapScale">—</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h2>Speed</h2><span class="chip" id="relChip">—</span></div>
+        <div class="bd">
+          <div class="speed">
+            <div class="n" id="spdKmh">—</div>
+            <div class="u"><b>km/h</b><span id="spdMs">— m/s</span></div>
+          </div>
+          <div class="band">
+            <div class="track" id="bandTrack">
+              <div class="sig" id="bandSig"></div><div class="mu" id="bandMu"></div>
+            </div>
+            <div class="ticks"><span class="lab">0</span><span class="lab" id="bandMid">±1σ</span><span class="lab" id="bandMax">—</span></div>
+          </div>
+          <div class="grid c3" style="margin-top:13px">
+            <div><div class="lab">σ</div><b id="mSigma">—<small> m/s</small></b></div>
+            <div><div class="lab">Gate</div><b id="mGate" style="font-size:13px">—</b></div>
+            <div><div class="lab">Stream</div><b id="mStream" style="font-size:13px">—</b></div>
+          </div>
+          <div id="relWhy" class="note warn" style="margin-top:12px;display:none"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h2>σ over the window</h2><span class="lab" id="sparkSpan">—</span></div>
+        <div class="bd">
+          <svg class="spark" id="spark" preserveAspectRatio="none"></svg>
+          <div class="note muted" style="margin-top:8px">Bands mark the frozen gate cuts. Above the upper line the prediction is rejected.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h2>Positioning</h2><span class="chip" id="fusChip">—</span></div>
+        <div class="bd">
+          <div class="row"><span class="k">fix.source</span><span class="v" id="pSource">—</span></div>
+          <div class="row"><span class="k">95% radius</span><span class="v" id="pRadius">—</span></div>
+          <div class="row"><span class="k">GNSS age</span><span class="v" id="pAge">—</span></div>
+          <div class="row"><span class="k">heading</span><span class="v" id="pHead">—</span></div>
+          <div class="row"><span class="k">position</span><span class="v" id="pLatLon">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROUTE ============ -->
+    <section class="screen" id="s-route">
+      <div class="mapwrap">
+        <canvas class="map" id="mapRoute"></canvas>
+        <div class="mapover"><span class="chip cy" id="routeRegion">—</span></div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>Route</h2><span class="chip ok">Offline graph</span></div>
+        <div class="bd">
+          <div class="grid c3">
+            <div><div class="lab">Distance</div><b id="rDist">—</b></div>
+            <div><div class="lab">Est. time</div><b id="rTime">—</b></div>
+            <div><div class="lab">Manoeuvres</div><b id="rMan">—</b></div>
+          </div>
+          <div class="note muted" style="margin-top:12px">
+            Computed by A* over the installed road graph. Estimated time uses mapped
+            speed limits only — there is no traffic data offline.
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>Turn by turn</h2><span class="lab" id="rLegs">—</span></div>
+        <div class="mlist" id="manList"></div>
+      </div>
+    </section>
+
+    <!-- ============ TRIPS ============ -->
+    <section class="screen" id="s-trips">
+      <div class="stack" id="tripList"></div>
+      <div class="card" id="tripDetail" style="display:none">
+        <div class="hd"><h2>Trip detail</h2><span class="chip ok" id="tdState">—</span></div>
+        <div class="bd">
+          <div class="mapwrap" style="margin-bottom:13px">
+            <canvas class="map" id="mapTrip" style="height:180px"></canvas>
+          </div>
+          <div class="grid c3">
+            <div><div class="lab">Distance</div><b id="tdDist">—</b></div>
+            <div><div class="lab">Recording</div><b id="tdActive">—</b></div>
+            <div><div class="lab">Avg speed</div><b id="tdAvg">—</b></div>
+          </div>
+          <div style="margin-top:13px">
+            <div class="lab" style="margin-bottom:8px">Prediction reliability across the drive</div>
+            <div class="mix" id="tdMix"></div>
+            <div class="mixkey" id="tdMixKey"></div>
+          </div>
+          <div class="sep" style="margin:14px 0"></div>
+          <div class="row"><span class="k">samples</span><span class="v" id="tdSamples">—</span></div>
+          <div class="row"><span class="k">with a valid position</span><span class="v" id="tdValid">—</span></div>
+          <div class="row"><span class="k">elapsed vs recording</span><span class="v" id="tdSpan">—</span></div>
+          <div class="row"><span class="k">model mean σ</span><span class="v" id="tdSigma">—</span></div>
+          <div class="row"><span class="k">interruptions survived</span><span class="v" id="tdInt">—</span></div>
+          <div class="row"><span class="k">trip id</span><span class="v muted" id="tdId" style="font-size:10px">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAPS ============ -->
+    <section class="screen" id="s-maps">
+      <div class="card">
+        <div class="hd"><h2>Installed regions</h2><span class="chip ok" id="regOk">—</span></div>
+        <div class="bd" id="regList"></div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>Storage</h2></div>
+        <div class="bd">
+          <div class="grid c2">
+            <div><div class="lab">Regions on device</div><b id="regBytes">—</b></div>
+            <div><div class="lab">Free space</div><b id="regFree">—</b></div>
+          </div>
+          <div class="note warn" style="margin-top:13px" id="storNote"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><h2>Downloaded, not routable</h2><span class="lab" id="mwmCount">—</span></div>
+        <div class="bd">
+          <div class="note muted" style="margin-bottom:11px">
+            Organic Maps <code>.mwm</code> files are stored and version-checked but this
+            build cannot route or match on them — the format is not parsed here.
+          </div>
+          <div id="mwmList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SYSTEM ============ -->
+    <section class="screen" id="s-system">
+      <div class="card" id="recoveryCard" style="display:none">
+        <div class="bd">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+            <span class="chip warn"><span class="dot"></span>Recovery</span>
+            <h2 id="recTitle">Interrupted trip</h2>
+          </div>
+          <p class="note" id="recBody"></p>
+          <div class="stack" style="margin-top:13px">
+            <button class="btn primary">Resume recording</button>
+            <button class="btn">Complete and finalise</button>
+          </div>
+          <span class="src">Nothing is discarded. The trip stays PAUSED until you choose.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h2>Subsystems</h2><span class="chip" id="healthChip">—</span></div>
+        <div id="subList"></div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h2>What the numbers mean</h2><span class="lab">Measured</span></div>
+        <div class="bd">
+          <div class="row"><span class="k">gate accepted, this drive</span><span class="v" id="mReliable">—</span></div>
+          <div class="row"><span class="k">retained RMSE, frozen test</span><span class="v" id="mRmse">—</span></div>
+          <div class="row"><span class="k">dead-reckoning horizon</span><span class="v" id="mDr">—</span></div>
+          <div class="row"><span class="k">inference latency p50 / p99</span><span class="v" id="mLat">—</span></div>
+          <div class="row"><span class="k">recording cost</span><span class="v" id="mBytes">—</span></div>
+          <div class="note warn" style="margin-top:13px" id="measuredNote"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h2>Frozen release</h2><span class="chip ok" id="frozenChip">—</span></div>
+        <div class="bd">
+          <div class="row"><span class="k">model</span><span class="v">G2_OFFLINE_V1</span></div>
+          <div class="row"><span class="k">checkpoint</span><span class="v muted" id="fSha" style="font-size:10px">—</span></div>
+          <div class="row"><span class="k">gate thresholds</span><span class="v" id="fGate">—</span></div>
+          <div class="row"><span class="k">window</span><span class="v">30 samples · 3.0 s · 10 Hz</span></div>
+          <div class="row"><span class="k">network used</span><span class="v" id="fNet">—</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabs" id="tabs"></nav>
+</div>
+<script src="live.js"></script>
+<script src="app.js"></script>
+<script>
+/* Registering the worker is what makes an installed Home Screen app open with
+   no network. It is skipped on file:// where workers are not permitted. */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "tag": "G2_gyro_p50",
+  "dataset": "datasets/iovnbd_v1",
+  "protocol": "primary",
+  "seed": 1234,
+  "torch_threads": 3,
+  "context": 120,
+  "channels": [
+    "imu6",
+    "derived",
+    "timing"
+  ],
+  "window": {
+    "length": 30,
+    "stride": 8,
+    "eval_stride": 8
+  },
+  "arch": "cnn_gru",
+  "model": {
+    "conv_width": 48,
+    "conv_depth": 2,
+    "kernel": 5,
+    "gru_hidden": 64,
+    "gru_layers": 1,
+    "dropout": 0.1
+  },
+  "heads": {
+    "speed": true,
+    "uncertainty": true,
+    "attitude": false,
+    "motion": false,
+    "reliability": false,
+    "bias": false,
+    "n_motion": 8
+  },
+  "loss": {
+    "lambda_speed": 1.0,
+    "lambda_att": 0.2,
+    "lambda_motion": 0.3,
+    "lambda_rel": 0.3,
+    "uncertainty": true,
+    "nll_beta": 0.5,
+    "nll_warmup_steps": 800,
+    "speed_scale": 10.0
+  },
+  "augment": {
+    "enabled": true,
+    "p_clean": 0.5,
+    "p_rotate": 0.35,
+    "p_noise": 0.35,
+    "p_dropout": 0.15,
+    "p_spike": 0.1,
+    "p_move": 0.12,
+    "p_device": 0.25,
+    "p_vibration": 0.35,
+    "vibration_min": 0.5,
+    "vibration_max": 2.5,
+    "p_combo": 0.5,
+    "combo_vib_min": 0.3,
+    "combo_vib_max": 1.2,
+    "combo_acc_min": 0.2,
+    "combo_acc_max": 0.6,
+    "combo_gyr_min": 0.02,
+    "combo_gyr_max": 0.06,
+    "p_gyro_noise": 0.5,
+    "gyro_only_min": 0.02,
+    "gyro_only_max": 0.06
+  },
+  "train": {
+    "epochs": 8,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "patience": 25,
+    "num_workers": 2,
+    "device": "cpu",
+    "seed": 1234
+  },
+  "n_params": 72418,
+  "channel_names": [
+    "ax",
+    "ay",
+    "az",
+    "gx",
+    "gy",
+    "gz",
+    "acc_mag",
+    "gyr_mag",
+    "acc_vib",
+    "gyr_vib",
+    "acc_mag_slow",
+    "gyr_mag_slow",
+    "acc_jerk",
+    "vib_rate",
+    "dt_norm"
+  ],
+  "n_channels": 15,
+  "split_info": {
+    "protocol": "primary",
+    "n_segments": {
+      "train": 25,
+      "val": 10,
+      "test": 9
+    },
+    "n_windows": {
+      "train": 79843,
+      "val": 13003,
+      "test": 10250
+    },
+    "channels": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "acc_mag",
+      "gyr_mag",
+      "acc_vib",
+      "gyr_vib",
+      "acc_mag_slow",
+      "gyr_mag_slow",
+      "acc_jerk",
+      "vib_rate",
+      "dt_norm"
+    ]
+  },
+  "initial_checkpoint": "/home/aravinds/Downloads/MI/checkpoints/combined_corruption_20260905T091203Z/X3_combo_p50/best.pt",
+  "initial_checkpoint_sha256": "e9c3ec0744adbfb38b310c77f26f166ea4201c9c2bf2f4ce7205bd8894621953",
+  "continuation": {
+    "optimizer": "fresh AdamW",
+    "nll_warmup": "already completed",
+    "epochs": 8,
+    "purpose": "gyroscope noise and its calibration only"
+  }
+}

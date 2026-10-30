@@ -1,0 +1,87 @@
+name: MI iOS unsigned simulator build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    name: Xcode 16.4 · arm64 simulator
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          lfs: true
+
+      - name: Select Xcode 16.4
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Set up pinned asset-staging Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12.10'
+
+      - name: Install pinned host staging dependencies
+        run: |
+          python -m pip install --only-binary=:all: --requirement ios/requirements-build.txt
+
+      - name: Fetch and verify iOS CPython and NumPy payloads
+        run: python ios/scripts/prepare_runtime.py
+
+      - name: Stage offline resources and generate Xcode project
+        run: |
+          python ios/scripts/stage_assets.py
+          python ios/scripts/generate_project.py
+          python ios/scripts/verify_resources.py
+
+      - name: Resolve Swift Package Manager dependencies
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project ios/MI.xcodeproj -scheme MI \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/mi-spm" \
+            2>&1 | tee "$RUNNER_TEMP/mi-spm-resolve.log"
+
+      - name: Build unsigned arm64 simulator application
+        run: |
+          set -euo pipefail
+          PYTHON_BUILD_EXECUTABLE="$(command -v python)" xcodebuild \
+            -project ios/MI.xcodeproj \
+            -scheme MI \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -arch arm64 \
+            -derivedDataPath ios/build \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/mi-spm" \
+            -resultBundlePath "$RUNNER_TEMP/MI-Simulator.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=YES \
+            build 2>&1 | tee "$RUNNER_TEMP/mi-xcodebuild.log"
+
+      - name: Upload Xcode logs and simulator output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mi-ios-unsigned-simulator-${{ github.run_number }}
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/mi-spm-resolve.log
+            ${{ runner.temp }}/mi-xcodebuild.log
+            ${{ runner.temp }}/MI-Simulator.xcresult
+            ios/build/Build/Products/Debug-iphonesimulator/MI.app
+            ios/MI.xcodeproj/project.pbxproj
+            ios/MI.xcodeproj/xcshareddata/xcschemes/MI.xcscheme

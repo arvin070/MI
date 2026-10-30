@@ -1,0 +1,59 @@
+{
+  "region_id": "uk_iovnbd_corridor",
+  "version": "2026-09-05",
+  "extent": {
+    "lat_min": 51.8735606,
+    "lat_max": 53.8090163,
+    "lon_min": -2.3356615,
+    "lon_max": -0.5849643
+  },
+  "format": "OMR",
+  "format_version": 1,
+  "source": "openstreetmap",
+  "license": "ODbL 1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "created_utc": "2026-09-23T10:24:04.935165+00:00",
+  "routable": true,
+  "files": {
+    "roads.npz": {
+      "sha256": "e24a72fe994bee8a5dbdee1495eeef32f092469a35b5bbcaad4816625621b44b",
+      "bytes": 34714541
+    },
+    "graph.npz": {
+      "sha256": "1f61009366d782cce96d716b9f5b79d9c265c4dc5d5207696ae442573aa8665a",
+      "bytes": 26788254
+    }
+  },
+  "stats": {
+    "segments": 1001970,
+    "ways": 154563,
+    "length_km": 23814.51171875,
+    "by_class": {
+      "residential": 519362,
+      "unclassified": 163820,
+      "tertiary": 136729,
+      "secondary": 55032,
+      "trunk": 55012,
+      "primary": 45294,
+      "motorway": 9304,
+      "trunk_link": 6376,
+      "motorway_link": 4373,
+      "living_street": 2790,
+      "primary_link": 1910,
+      "tertiary_link": 1362,
+      "secondary_link": 557,
+      "road": 49
+    },
+    "graph": {
+      "nodes": 971436,
+      "directed_edges": 1856905,
+      "isolated_nodes": 178,
+      "mean_out_degree": 1.9115052355481987,
+      "total_edge_km": 44115.04731972484
+    }
+  },
+  "notes": [
+    "OpenStreetMap extract covering the IO-VNBD route corridor; a corridor, not contiguous national coverage, so routes between distant points may be genuinely unreachable through this region."
+  ],
+  "content_hash": "da4f1748714ff0cb7a7254d25d2a9d041f7845bbd96d99043bc42ef03b32d400"
+}

@@ -1,0 +1,42 @@
+{
+  "model_version": "G2_OFFLINE_V1",
+  "g2_hashes": {
+    "checkpoint_sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+    "model_config_sha256": "512725597492b94ec51619969bc544a5ea6c3807a2fe2396e1f04e9d3fbd31a7",
+    "normaliser_sha256": "72f845a74c7efb34eb6734b3d92f1551a3f33b1e3bb09ff1f725643fb8da1128",
+    "preprocessing_source_sha256": "fd2ca327266e5cf4fe118e52447b19a4dfad5579572c19f20f5b11d2cb946629",
+    "feature_schema_sha256": "7e56a092e06719d237a6121b2cabe5fbe2d9f21ffc6190289bc1ff724fae2c81",
+    "onnx_fp32_sha256": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81"
+  },
+  "feature_schema_sha256": "7e56a092e06719d237a6121b2cabe5fbe2d9f21ffc6190289bc1ff724fae2c81",
+  "modules": {
+    "module1_acquisition": {
+      "files": [
+        "data/io_vnbd_loader.py",
+        "deploy/pipeline.py"
+      ],
+      "version_sha256": "1e73ba610f13f89c45771ce22d4c05b703dbb9a4023dc5cef418b6ee0e4ccd93"
+    },
+    "module2_calibration": {
+      "files": [
+        "data/preprocessing.py",
+        "fusion/adapter.py"
+      ],
+      "version_sha256": "81f6b87544a1d5e46ea8de51de05083fb85401ea652f1b755ce41ea648a25472"
+    },
+    "module3_sensor_quality": {
+      "files": [
+        "data/labels.py"
+      ],
+      "version_sha256": "77066279e2a7b776351056c5b84d8e0ba827ed3b0061f662f776c97e90580a39"
+    }
+  },
+  "reliability": {
+    "version": "2.0.0",
+    "gate_version": "1.0.0",
+    "config": "results/stage8_reliability_v1_20261006T094945Z/reliability_config.json",
+    "config_sha256": "4ada170849331885146ded6795b4e9ef44be669dfacd5c936229d83c5d8b7a56"
+  },
+  "stream_layer_version": "1.0.0",
+  "e2e_version": "1.0.0"
+}

@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+def staged = rootProject.layout.projectDirectory.dir('staged')
+android {
+    namespace 'com.offlinedrive.console'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.offlinedrive.console'
+        minSdk 24
+        targetSdk 35
+        versionCode 2
+        versionName '1.1.0'
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    sourceSets.main {
+        manifest.srcFile staged.file('AndroidManifest.xml').asFile
+        java.srcDir 'src/live/java'
+        assets.srcDirs = [staged.dir('assets').asFile]
+    }
+    signingConfigs {
+        debug {
+            storeFile rootProject.file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'offlinedrive'
+            keyPassword 'android'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+chaquopy {
+    defaultConfig {
+        version '3.11'
+        if (System.getenv('CHAQUOPY_BUILD_PYTHON')) buildPython System.getenv('CHAQUOPY_BUILD_PYTHON')
+        pip { install '-r', rootProject.file('requirements-android.txt').absolutePath }
+    }
+    sourceSets.main { srcDir staged.dir('python').asFile }
+}
+dependencies {
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.20.0'
+}

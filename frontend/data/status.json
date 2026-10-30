@@ -1,0 +1,44 @@
+{
+  "state": "READY",
+  "trip_id": null,
+  "recovered_trips": [],
+  "health": {
+    "positioning": true,
+    "navigation": true,
+    "recording": true,
+    "reasons": {},
+    "faults": 0,
+    "degraded": []
+  },
+  "fusion_state": null,
+  "navigation_state": "IDLE",
+  "buffered": 0,
+  "model_version": "G2_OFFLINE_V1",
+  "network_used": false,
+  "inference": {
+    "calls": 0,
+    "emitted": 0
+  },
+  "stats": {
+    "imu": 0,
+    "gnss": 0,
+    "buffered": 0,
+    "written": 0,
+    "duplicates": 0,
+    "dropped_overflow": 0,
+    "flushes": 0,
+    "flush_failures": 0,
+    "nav_updates": 0,
+    "nav_errors": 0,
+    "reroutes": 0,
+    "predictions": 0,
+    "prediction_gaps": 0
+  },
+  "frozen": {
+    "checked": 18,
+    "mismatched": [],
+    "ok": true,
+    "checkpoint_sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+    "checkpoint_frozen": true
+  }
+}

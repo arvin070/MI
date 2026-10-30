@@ -1,0 +1,300 @@
+{
+  "model_id": "G2_OFFLINE_V1",
+  "stage": "stage4",
+  "created_utc": "2026-10-05T18:17:48+00:00",
+  "artifacts": {
+    "checkpoint": {
+      "path": "/home/aravinds/Downloads/MI/checkpoints/gyro_noise_20260905T094057Z/G2_gyro_p50/best.pt",
+      "sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5"
+    },
+    "config": {
+      "path": "/home/aravinds/Downloads/MI/checkpoints/gyro_noise_20260905T094057Z/G2_gyro_p50/config.json",
+      "sha256": "512725597492b94ec51619969bc544a5ea6c3807a2fe2396e1f04e9d3fbd31a7"
+    },
+    "normaliser": {
+      "path": "/home/aravinds/Downloads/MI/checkpoints/gyro_noise_20260905T094057Z/G2_gyro_p50/normaliser.json",
+      "sha256": "72f845a74c7efb34eb6734b3d92f1551a3f33b1e3bb09ff1f725643fb8da1128"
+    },
+    "onnx_fp32": {
+      "path": "/home/aravinds/Downloads/MI/results/stage4_g2_offline_v1_20261005T181748Z/G2_OFFLINE_V1_fp32.onnx",
+      "sha256": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81",
+      "bytes": 325227
+    }
+  },
+  "architecture": {
+    "arch": "cnn_gru",
+    "conv_width": 48,
+    "conv_depth": 2,
+    "kernel": 5,
+    "gru_hidden": 64,
+    "gru_layers": 1,
+    "dropout": 0.1,
+    "heads": {
+      "speed": true,
+      "uncertainty": true
+    },
+    "causal": "left-padded convolutions, unidirectional GRU, read-out at the final timestep only"
+  },
+  "input_contract": {
+    "name": "imu_window",
+    "shape": [
+      1,
+      15,
+      30
+    ],
+    "dtype": "float32",
+    "layout": "channel-first",
+    "channel_order": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "acc_mag",
+      "gyr_mag",
+      "acc_vib",
+      "gyr_vib",
+      "acc_mag_slow",
+      "gyr_mag_slow",
+      "acc_jerk",
+      "vib_rate",
+      "dt_norm"
+    ],
+    "units": {
+      "ax": "m/s^2",
+      "ay": "m/s^2",
+      "az": "m/s^2",
+      "gx": "rad/s",
+      "gy": "rad/s",
+      "gz": "rad/s",
+      "acc_mag": "m/s^2",
+      "gyr_mag": "rad/s",
+      "acc_vib": "m/s^2",
+      "gyr_vib": "rad/s",
+      "acc_mag_slow": "m/s^2",
+      "gyr_mag_slow": "rad/s",
+      "acc_jerk": "m/s^3",
+      "vib_rate": "m/s^2 per sample",
+      "dt_norm": "dimensionless"
+    },
+    "frame": "raw phone body frame; no rotation is applied anywhere in the pipeline",
+    "sample_rate_hz": 10.0,
+    "window_samples": 30,
+    "window_seconds": 3.0,
+    "stride_samples_eval": 8,
+    "normalisation": "(x - center) / scale, then clipped to +-clip sigmas",
+    "gnss": "never an input"
+  },
+  "output_contract": {
+    "order": [
+      "speed_mps",
+      "speed_sigma",
+      "attitude_correction",
+      "motion_probabilities",
+      "phone_reliability",
+      "alignment_confidence"
+    ],
+    "active": [
+      "speed_mps",
+      "speed_sigma"
+    ],
+    "placeholders": [
+      "attitude_correction",
+      "motion_probabilities",
+      "phone_reliability",
+      "alignment_confidence"
+    ],
+    "speed_mps": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "units": "m/s",
+      "transform": "min(softplus(z), speed_max)",
+      "lower_bound": 0.0,
+      "speed_max": 90.0
+    },
+    "speed_sigma": {
+      "dtype": "float32",
+      "shape": [
+        1
+      ],
+      "units": "m/s",
+      "transform": "exp(0.5 * log_var)",
+      "log_var": "mid + half*tanh(z/half) with lo=-8.0, hi=6.0",
+      "lower_bound_exclusive": 0.0
+    },
+    "target_transform": "none; the network predicts speed directly in m/s and no inverse transform is applied at inference"
+  },
+  "preprocessing": {
+    "dt_s": 0.1,
+    "window": 30,
+    "clip_sigmas": 20.0,
+    "derived": {
+      "acc_mag": "||a||",
+      "gyr_mag": "||w||",
+      "acc_vib": "EW std of ||a||, tau=1.0s, span=19.0, adjust=False, bias-corrected",
+      "gyr_vib": "EW std of ||w||, tau=1.0s",
+      "acc_mag_slow": "EW mean of ||a||, tau=5.0s, span=99.0",
+      "gyr_mag_slow": "EW mean of ||w||, tau=5.0s",
+      "acc_jerk": "(||a||_t - ||a||_(t-k)) / (k*dt), k=5, zero-padded for the first k samples",
+      "vib_rate": "acc_vib_t - acc_vib_(t-k), k=5, zero-padded",
+      "dt_norm": "dt / nominal_dt"
+    },
+    "causality": "every statistic depends on samples <= t; verified by prefix invariance",
+    "bias_correction": "gyroscope start-up bias is estimated offline per segment in the research pipeline and is NOT part of the exported graph"
+  },
+  "normaliser": {
+    "center": [
+      0.016300000250339508,
+      -0.025800000876188278,
+      9.848299980163574,
+      0.00023640482686460018,
+      -0.0014552901266142726,
+      0.0004875338636338711,
+      9.986169815063477,
+      0.14858046174049377,
+      0.6413993239402771,
+      0.09619419276714325,
+      10.044252395629883,
+      0.19777646660804749,
+      -0.0024376441724598408,
+      -0.018364401534199715,
+      1.0
+    ],
+    "scale": [
+      1.2022979259490967,
+      1.0862860679626465,
+      0.5260931253433228,
+      0.06465793401002884,
+      0.11853604763746262,
+      0.070531465113163,
+      0.580700159072876,
+      0.16954763233661652,
+      0.40536803007125854,
+      0.0879557877779007,
+      0.23508036136627197,
+      0.14186537265777588,
+      1.542851209640503,
+      0.0942128375172615,
+      0.15226319432258606
+    ],
+    "clip": 20.0,
+    "names": [
+      "ax",
+      "ay",
+      "az",
+      "gx",
+      "gy",
+      "gz",
+      "acc_mag",
+      "gyr_mag",
+      "acc_vib",
+      "gyr_vib",
+      "acc_mag_slow",
+      "gyr_mag_slow",
+      "acc_jerk",
+      "vib_rate",
+      "dt_norm"
+    ],
+    "fitted_on": "training split only"
+  },
+  "provenance": {
+    "lineage": [
+      "V2_cnngru_vib_moderate",
+      "X3_combo_p50",
+      "G2_gyro_p50"
+    ],
+    "initial_checkpoint": "/home/aravinds/Downloads/MI/checkpoints/combined_corruption_20260905T091203Z/X3_combo_p50/best.pt",
+    "initial_checkpoint_sha256": "e9c3ec0744adbfb38b310c77f26f166ea4201c9c2bf2f4ce7205bd8894621953",
+    "continuation": {
+      "optimizer": "fresh AdamW",
+      "nll_warmup": "already completed",
+      "epochs": 8,
+      "purpose": "gyroscope noise and its calibration only"
+    },
+    "seed": 1234,
+    "split_protocol": "primary",
+    "split_seed": 1234,
+    "dataset": "datasets/iovnbd_v1",
+    "augmentation_policy": {
+      "enabled": true,
+      "p_clean": 0.5,
+      "p_rotate": 0.35,
+      "p_noise": 0.35,
+      "p_dropout": 0.15,
+      "p_spike": 0.1,
+      "p_move": 0.12,
+      "p_device": 0.25,
+      "p_vibration": 0.35,
+      "vibration_min": 0.5,
+      "vibration_max": 2.5,
+      "p_combo": 0.5,
+      "combo_vib_min": 0.3,
+      "combo_vib_max": 1.2,
+      "combo_acc_min": 0.2,
+      "combo_acc_max": 0.6,
+      "combo_gyr_min": 0.02,
+      "combo_gyr_max": 0.06,
+      "p_gyro_noise": 0.5,
+      "gyro_only_min": 0.02,
+      "gyro_only_max": 0.06
+    },
+    "retained_by": "Stage 3 multi-seed stability study"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Linux-7.2.7-arch1-1-x86_64-with-glibc2.44",
+    "torch": "2.14.0+cpu",
+    "onnx": "1.22.0",
+    "onnxruntime": "1.29.0",
+    "numpy": "2.5.2",
+    "machine": "x86_64"
+  },
+  "notes": [
+    "Stage 4 froze this model. No retraining, tuning, quantisation or pruning was performed.",
+    "The exported graph contains the network only. Feature construction and normalisation are the client's responsibility and are specified in `preprocessing` and `normaliser`.",
+    "Disabled heads emit fixed-size zero placeholders so the output signature never changes between builds."
+  ],
+  "derived_from": {
+    "research_tag": "G2_gyro_p50",
+    "run_dir": "checkpoints/gyro_noise_20260905T094057Z/G2_gyro_p50"
+  },
+  "windowing": {
+    "length": 30,
+    "stride": 8,
+    "eval_stride": 8,
+    "dt_s": 0.1,
+    "span_s": 3.0,
+    "layout": "right-aligned, causal; read-out at the final timestep"
+  },
+  "hashes": {
+    "checkpoint_sha256": "00d2c620e7402714e6f99462d6daf3d2a5892f0a94c13c60bdb483f64e9fc0c5",
+    "model_config_sha256": "512725597492b94ec51619969bc544a5ea6c3807a2fe2396e1f04e9d3fbd31a7",
+    "normaliser_sha256": "72f845a74c7efb34eb6734b3d92f1551a3f33b1e3bb09ff1f725643fb8da1128",
+    "preprocessing_source_sha256": "fd2ca327266e5cf4fe118e52447b19a4dfad5579572c19f20f5b11d2cb946629",
+    "feature_schema_sha256": "7e56a092e06719d237a6121b2cabe5fbe2d9f21ffc6190289bc1ff724fae2c81",
+    "onnx_fp32_sha256": "ea23e1544e0689f98a5b3160de30be448bb6ce9e66a4f544c48bfac787accc81"
+  },
+  "dataset": {
+    "path": "datasets/iovnbd_v1",
+    "protocol": "primary",
+    "split_seed": 1234,
+    "meta_sha256": "a9e6b88304059bdebef15a95db06a2e9a3ee94a7d41595b2fb669ab2052d3030",
+    "n_windows": {
+      "train": 79843,
+      "val": 13003,
+      "test": 10250
+    }
+  },
+  "source_version": {
+    "vcs": "none (no git repository in this workspace)",
+    "preprocessing_source_sha256": "fd2ca327266e5cf4fe118e52447b19a4dfad5579572c19f20f5b11d2cb946629",
+    "note": "the preprocessing implementation hash stands in for a commit id"
+  },
+  "quantization": {
+    "applied": false,
+    "reason": "the validated G2 is FP32; Stage 4 may not quantize"
+  }
+}
